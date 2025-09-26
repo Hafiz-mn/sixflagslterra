@@ -1,0 +1,21 @@
+CREATE TABLE FoodOrderCreditDbModel (
+    id TEXT NOT NULL PRIMARY KEY,
+    bagItemId TEXT NOT NULL,
+    creditType TEXT NOT NULL,
+    folioId TEXT NOT NULL,
+    tenderType TEXT NOT NULL,
+    creditItemId TEXT NOT NULL
+);
+
+getAllCredits:
+SELECT * FROM FoodOrderCreditDbModel;
+
+addCredit:
+INSERT OR REPLACE INTO FoodOrderCreditDbModel(id, bagItemId, creditType, folioId, tenderType, creditItemId)
+VALUES (?, ?, ?, ?, ?, ?);
+
+removeCredit:
+DELETE FROM FoodOrderCreditDbModel WHERE id = ?;
+
+removeAllCredits:
+DELETE FROM FoodOrderCreditDbModel;

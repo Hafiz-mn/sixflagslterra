@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workspace
+   version = "1.0">
+   <FileRef
+      location = "group:SixFlags.xcodeproj">
+   </FileRef>
+   <Group
+      location = "container:"
+      name = "SixFlags-KMM">
+      <FileRef
+         location = "group:../kmp">
+      </FileRef>
+   </Group>
+   <FileRef
+      location = "group:Pods/Pods.xcodeproj">
+   </FileRef>
+   <Group
+      location = "group:Templates"
+      name = "Templates">
+      <Group
+         location = "group:Sourcery"
+         name = "Sourcery">
+         <FileRef
+            location = "group:AutoDebugDescription.swifttemplate">
+         </FileRef>
+         <FileRef
+            location = "group:AutoInit.stencil">
+         </FileRef>
+         <FileRef
+            location = "group:PluggableApplicationDelegate.swifttemplate">
+         </FileRef>
+         <FileRef
+            location = "group:AutoHashable.stencil">
+         </FileRef>
+         <FileRef
+            location = "group:AutoCodable.swifttemplate">
+         </FileRef>
+         <FileRef
+            location = "group:AutoEquatable.stencil">
+         </FileRef>
+         <FileRef
+            location = "group:AutoLenses.stencil">
+         </FileRef>
+      </Group>
+      <Group
+         location = "group:SwiftGen"
+         name = "SwiftGen">
+         <FileRef
+            location = "group:LottieTemplate.stencil">
+         </FileRef>
+         <FileRef
+            location = "group:JSON.stencil">
+         </FileRef>
+         <FileRef
+            location = "group:LocalizableKeysTemplate.stencil">
+         </FileRef>
+         <FileRef
+            location = "group:AssetsTemplate.stencil">
+         </FileRef>
+         <FileRef
+            location = "group:IBTemplate.stencil">
+         </FileRef>
+         <FileRef
+            location = "group:FontsTemplate.stencil">
+         </FileRef>
+         <FileRef
+            location = "group:PList.stencil">
+         </FileRef>
+      </Group>
+   </Group>
+   <Group
+      location = "group:Tools"
+      name = "Tools">
+      <FileRef
+         location = "group:pregenerate_code">
+      </FileRef>
+      <FileRef
+         location = "group:fueled_format">
+      </FileRef>
+      <FileRef
+         location = "group:run_sourcery.sh">
+      </FileRef>
+      <Group
+         location = "group:sourcery"
+         name = "sourcery">
+         <Group
+            location = "group:bin"
+            name = "bin">
+            <FileRef
+               location = "group:sourcery">
+            </FileRef>
+         </Group>
+      </Group>
+      <Group
+         location = "group:Configs"
+         name = "Configs">
+         <FileRef
+            location = "group:sourcery_SixFlags.yml">
+         </FileRef>
+         <FileRef
+            location = "group:swiftformat.args">
+         </FileRef>
+         <FileRef
+            location = "group:iblinter.yml">
+         </FileRef>
+         <FileRef
+            location = "group:kmp_lib.podspectemplate">
+         </FileRef>
+         <FileRef
+            location = "group:swiftlint.yml">
+         </FileRef>
+         <FileRef
+            location = "group:swiftgen.yml">
+         </FileRef>
+      </Group>
+      <Group
+         location = "group:swiftgen"
+         name = "swiftgen">
+         <Group
+            location = "group:bin"
+            name = "bin">
+            <FileRef
+               location = "group:SwiftGen_SwiftGenCLI.bundle">
+            </FileRef>
+            <FileRef
+               location = "group:swiftgen">
+            </FileRef>
+         </Group>
+      </Group>
+      <FileRef
+         location = "group:tools_helpers.rb">
+      </FileRef>
+      <Group
+         location = "group:swiftlint"
+         name = "swiftlint">
+         <Group
+            location = "group:bin"
+            name = "bin">
+            <FileRef
+               location = "group:swiftlint">
+            </FileRef>
+         </Group>
+      </Group>
+   </Group>
+</Workspace>

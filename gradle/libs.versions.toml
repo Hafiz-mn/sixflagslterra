@@ -1,0 +1,163 @@
+[versions]
+android-compile = "36"
+android-target = "36"
+android-min = "23"
+android-gradle = "8.9.1"
+android-gms-playServices = "21.0.1"
+android-gms-playServicesMaps = "18.2.0"
+android-gms-playServicesWallet = "19.1.0"
+androidx-activity = "1.6.1"
+androidx-fragment = "1.5.4"
+androidxSecurity = "1.1.0-alpha04"
+androidxSplashScreen = "1.0.0-beta02"
+androidxCamera = "1.5.0"
+apache-csv = "1.10.0"
+google-playServices = "4.3.15"
+kotlin = "1.9.23"
+android-app-update = "2.1.0"
+desugar = "2.0.4"
+
+plugin-spotless = "6.25.0"
+plugin-detekt = "1.23.6"
+spotless-ktlint = "1.2.1"
+jacoco = "0.8.7"
+kotlinPoet = "1.10.2"
+
+appCenter = "5.0.0"
+app-compat = "1.4.2"
+constraintlayout = "1.0.1"
+accompanist = "0.29.1-alpha"
+androidxBrowser = "1.6.0"
+brantreeDropin = "6.9.0"
+braintreeGooglePay = "4.27.1"
+buildKonfig = "0.15.1"
+coil = "2.2.0"
+compose-compiler = "1.5.13"
+compose = "1.6.1"
+composeMaterial = "1.5.1"
+compose-navigation = "2.5.3"
+
+coroutines = "1.6.4"
+crashkios = "0.8.6"
+firebase-bom = "32.0.0"
+firebase-crashlytics-gradle = "2.9.5"
+googleBarcodeScanning = "17.3.0"
+googleMaps = "2.10.0"
+googleReview = "2.0.1"
+googlePlayServicesPay = "16.0.3"
+jsoup = "1.15.4"
+zxing = "3.5.1"
+kermit = "1.2.2"
+klock = "3.4.0"
+koin = "3.2.2"
+koin-compose = "3.2.1"
+kotest = "5.4.2"
+ktor = "2.3.2"
+lottie = "6.0.0"
+multiplatfromSettings = "1.2.0"
+runtime = "2.5.1"
+sqlDelight = "2.0.0"
+
+turbine = "0.9.0"
+viewmodelktx = "2.5.0"
+
+okhttp = "4.10.0"
+pdf-viewer = "3.2.0-beta.3"
+quantumMetric = "2.0.9"
+
+[libraries]
+android-gradle = { module = "com.android.tools.build:gradle", version.ref = "android-gradle" }
+apache-csv = { module = "org.apache.commons:commons-csv", version.ref = "apache-csv" }
+kotlin-gradle = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+serialization = { module = "org.jetbrains.kotlin:kotlin-serialization", version.ref = "kotlin" }
+detekt-plugin = { module = "io.gitlab.arturbosch.detekt:detekt-gradle-plugin", version.ref = "plugin-detekt" }
+detekt-formatter = { module = "io.gitlab.arturbosch.detekt:detekt-formatting", version.ref = "plugin-detekt" }
+google-playServices = { module = "com.google.gms:google-services", version.ref = "google-playServices" }
+jacoco-core = { module = "org.jacoco:org.jacoco.core", version.ref = "jacoco" }
+jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
+firebase-crashlytics-gradle = { module = "com.google.firebase:firebase-crashlytics-gradle", version.ref = "firebase-crashlytics-gradle" }
+desugar = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar" }
+
+accompanist-uicontroller = { module = "com.google.accompanist:accompanist-systemuicontroller", version.ref = "accompanist" }
+accompanist-permissions = { module = "com.google.accompanist:accompanist-permissions", version.ref = "accompanist" }
+android-gms-playServices = { module = "com.google.android.gms:play-services-location", version.ref = "android-gms-playServices" }
+android-gms-playServicesMaps = { module = "com.google.android.gms:play-services-maps", version.ref = "android-gms-playServicesMaps" }
+android-gms-playServicesWallet = { module = "com.google.android.gms:play-services-wallet", version.ref = "android-gms-playServicesWallet" }
+android-app-update = { module = "com.google.android.play:app-update", version.ref = "android-app-update" }
+android-app-update-ktx = { module = "com.google.android.play:app-update-ktx", version.ref = "android-app-update" }
+androidx-activity = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
+androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "app-compat" }
+androidx-constraintlayout = { module = "androidx.constraintlayout:constraintlayout-compose", version.ref = "constraintlayout" }
+androidx-browser = { module = "androidx.browser:browser", version.ref = "androidxBrowser" }
+androidx-camera-core = { module = "androidx.camera:camera-core", version.ref = "androidxCamera" }
+androidx-camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "androidxCamera" }
+androidx-camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "androidxCamera" }
+androidx-camera-video = { module = "androidx.camera:camera-video", version.ref = "androidxCamera" }
+androidx-camera-view = { module = "androidx.camera:camera-view", version.ref = "androidxCamera" }
+androidx-camera-ext = { module = "androidx.camera:camera-extensions", version.ref = "androidxCamera" }
+androidx-fragment = { module = "androidx.fragment:fragment", version.ref = "androidx-fragment" }
+androidx-security = { group = "androidx.security", name = "security-crypto", version.ref = "androidxSecurity" }
+androidx-splashScreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "androidxSplashScreen" }
+braintree-dropin = { module = "com.braintreepayments.api:drop-in", version.ref = "brantreeDropin" }
+braintree-googlePay = { module = "com.braintreepayments.api:google-pay", version.ref = "braintreeGooglePay" }
+build-konfig = { module = "com.codingfeline.buildkonfig:buildkonfig-gradle-plugin", version.ref = "buildKonfig" }
+coil = { module = "io.coil-kt:coil", version.ref = "coil" }
+coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coil" }
+coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+compose-ui = { module = "androidx.compose.ui:ui", version.ref = "compose" }
+compose-ui-util = { module = "androidx.compose.ui:ui-util", version.ref = "compose" }
+compose-material = { module = "androidx.compose.material:material", version.ref = "composeMaterial" }
+compose-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview", version.ref = "compose" }
+compose-tooling = { module = "androidx.compose.ui:ui-tooling", version.ref = "compose" }
+compose-navigation = { module = "androidx.navigation:navigation-compose", version.ref = "compose-navigation" }
+compose-ui-test = { module = "androidx.compose.ui:ui-test-junit4", version.ref = "compose" }
+compose-runtime = { module = "androidx.compose.runtime:runtime", version.ref = "compose" }
+google-maps = { module = "com.google.maps.android:maps-compose", version.ref = "googleMaps" }
+google-review = { module = "com.google.android.play:review", version.ref = "googleReview" }
+google-review-ktx = { module = "com.google.android.play:review-ktx", version.ref = "googleReview" }
+google-mlkit-barcodeScanning = { module = "com.google.mlkit:barcode-scanning", version.ref = "googleBarcodeScanning" }
+firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebase-bom" }
+firebase-messaging = { group = "com.google.firebase", name = "firebase-messaging-ktx" }
+firebase-dynamic-links = { group = "com.google.firebase", name = "firebase-dynamic-links-ktx" }
+firebase-analytics = { group = "com.google.firebase", name = "firebase-analytics-ktx" }
+firebase-config = { group = "com.google.firebase", name = "firebase-config-ktx" }
+firebase-crashlytics = { group = "com.google.firebase", name = "firebase-crashlytics-ktx" }
+google-zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
+play-services-pay = { module = "com.google.android.gms:play-services-pay", version.ref = "googlePlayServicesPay" }
+kermit-logs = { module = "co.touchlab:kermit", version.ref = "kermit" }
+koin-core = { module = "io.insert-koin:koin-core", version.ref = "koin" }
+koin-android = { module = "io.insert-koin:koin-android", version.ref = "koin" }
+koin-compose = { module = "io.insert-koin:koin-androidx-compose", version.ref = "koin-compose" }
+koin-test = { module = "io.insert-koin:koin-test", version.ref = "koin" }
+korlibs-klock = { module = "com.soywiz.korlibs.klock:klock", version.ref = "klock" }
+kotest-assertions = { module = "io.kotest:kotest-assertions-core", version.ref = "kotest" }
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+kotlin-test-junit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
+kotlin-test-annotations = { module = "org.jetbrains.kotlin:kotlin-test-annotations-common", version.ref = "kotlin" }
+ktor-client-andorid = { module = "io.ktor:ktor-client-android", version.ref = "ktor" }
+ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }
+ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
+ktor-client-darwin = { module = "io.ktor:ktor-client-darwin", version.ref = "ktor" }
+ktor-client-logging = { module = "io.ktor:ktor-client-logging", version.ref = "ktor" }
+ktor-content-negotiation = { module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktor" }
+ktor-json = { module = "io.ktor:ktor-serialization-kotlinx-json", version.ref = "ktor" }
+lifecycle-viewmodel-ktx = { module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "viewmodelktx" }
+lifecycle-runtime-ktx = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "runtime" }
+lottie-compose = { module = "com.airbnb.android:lottie-compose", version.ref = "lottie" }
+multiplatform-settings = { module = "com.russhwolf:multiplatform-settings", version.ref = "multiplatfromSettings" }
+multiplatform-settings-test = { module = "com.russhwolf:multiplatform-settings-test", version.ref = "multiplatfromSettings" }
+sqldelight-runtime = { group = "app.cash.sqldelight", name = "runtime", version.ref = "sqlDelight" }
+sqldelight-android-driver = { group = "app.cash.sqldelight", name = "android-driver", version.ref = "sqlDelight" }
+sqldelight-native-driver = { group = "app.cash.sqldelight", name = "native-driver", version.ref = "sqlDelight" }
+sqldelight-jvm-driver = { group = "app.cash.sqldelight", name = "sqlite-driver", version.ref = "sqlDelight" }
+sqldelight-flow-ext = { group = "app.cash.sqldelight", name = "coroutines-extensions", version.ref = "sqlDelight" }
+sqldelight-primitive-adapters = { group = "app.cash.sqldelight", name = "primitive-adapters", version.ref = "sqlDelight" }
+squareup-kotlin-poet = { module = "com.squareup:kotlinpoet", version.ref = "kotlinPoet" }
+touchlab-crashkios = { module = "co.touchlab.crashkios:crashlytics", version.ref = "crashkios" }
+turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
+quantum-metric-android = { module = "com.quantummetric.instrument:quantum", version.ref = "quantumMetric" }
+
+#pdf-viewer = { module = "com.github.mhiew:android-pdf-viewer", version.ref = "pdf-viewer" }
+okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }

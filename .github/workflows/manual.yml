@@ -1,0 +1,108 @@
+name: Manual Build
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment file to use for fastlane'
+        type: choice
+        required: true
+        options:
+          - alpha_snapshot
+          - alpha_release
+          - production
+      platform:
+        description: 'Platform to run fastlane'
+        type: choice
+        required: false
+        options:
+          - ios
+          - android
+          - both
+      lane:
+        description: 'The lane to run; pr_check, or destination for app upload. deploy_to_app_center for app center, deploy_to_store for (iOS App Store and/or Android Play Store)'
+        type: choice
+        required: true
+        options:
+          - pr_check
+          - deploy_to_app_center
+          - deploy_to_store
+      version_bump_type:
+        description: 'The version to bump (patch, minor, major, or none)'
+        type: choice
+        required: true
+        default: 'patch'
+        options:
+          - patch
+          - minor
+          - major
+          - none
+jobs:
+  build:
+    runs-on: macos-14
+    timeout-minutes: 120
+    steps:
+      - name: Print Build Configuration
+        run: |
+          echo "Running Manual Build with the following user-defined inputs:"
+          echo "Environment: ${{ github.event.inputs.environment }}"
+          echo "Platform: ${{ github.event.inputs.platform }}"
+          echo "Lane: ${{ github.event.inputs.lane }}"
+          echo "Version Bump Type: ${{ github.event.inputs.version_bump_type }}"
+      - name: Checkout repository
+        uses: actions/checkout@v2
+        with:
+          ref: '${{ github.event.inputs.branch_name }}'
+          fetch-depth: 0
+      - name: Install JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+      - name: Install Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - name: Setup Cache
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+      - name: Select Xcode version
+        run: |
+          sudo xcode-select -s '/Applications/Xcode_16.1.app/Contents/Developer'
+          sudo xcode-select --print-path
+      - name: Run Fastlane
+        env:
+          BASE_URL_PROD: ${{ secrets.BASE_URL_PROD }}
+          CLIENT_ID_PROD_ANDROID: ${{ secrets.CLIENT_ID_PROD_ANDROID }}
+          CLIENT_SECRET_PROD_ANDROID: ${{ secrets.CLIENT_SECRET_PROD_ANDROID }}
+          CLIENT_ID_PROD_IOS: ${{ secrets.CLIENT_ID_PROD_IOS }}
+          CLIENT_SECRET_PROD_IOS: ${{ secrets.CLIENT_SECRET_PROD_IOS }}
+          BASE_URL_QA: ${{ secrets.BASE_URL_QA }}
+          CLIENT_ID_QA_ANDROID: ${{ secrets.CLIENT_ID_QA_ANDROID }}
+          CLIENT_SECRET_QA_ANDROID: ${{ secrets.CLIENT_SECRET_QA_ANDROID }}
+          CLIENT_ID_QA_IOS: ${{ secrets.CLIENT_ID_QA_IOS }}
+          CLIENT_SECRET_QA_IOS: ${{ secrets.CLIENT_SECRET_QA_IOS }}
+          P12_PASSWORD: ${{ secrets.P12_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.KEY_PASS }}
+          STORE_PASS: ${{ secrets.STORE_PASS }}
+          RELEASE_ENCODED_KEYSTORE: ${{ secrets.RELEASE_ENCODED_KEYSTORE }}
+          APPCENTER_API_TOKEN_ANDROID: ${{ secrets.APPCENTER_API_KEY_ANDROID }}
+          APPCENTER_API_TOKEN_IOS: ${{ secrets.APPCENTER_API_KEY_IOS }}
+          APPCENTER_SECRET_ANDROID: ${{ secrets.APPCENTER_SECRET_ANDROID }}
+          QUANTUMMETRIC_SUBSCRIPTION: ${{ secrets.QUANTUMMETRIC_SUBSCRIPTION }}
+          QUANTUMMETRIC_UID: ${{ secrets.QUANTUMMETRIC_UID }}
+          AppCenterSecretIOS: ${{ secrets.APPCENTER_SECRET_IOS }}
+          TESTFLIGHT_USERNAME: ${{ secrets.TESTFLIGHT_USERNAME }}
+          TESTFLIGHT_APP_SPECIFIC_PASSWORD: ${{ secrets.TESTFLIGHT_APP_SPECIFIC_PASSWORD }}
+          PLAY_STORE_CONFIG_JSON: ${{ secrets.PLAY_STORE_CONFIG_JSON }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CONCEPT_3D_BASE_URL: ${{ secrets.CONCEPT_3D_BASE_URL }}
+          CONCEPT_3D_API_KEY: ${{ secrets.CONCEPT_3D_API_KEY }}
+          VERSION_BUMP_TYPE: ${{ github.event.inputs.version_bump_type }}
+        run: bundle exec fastlane ${{ github.event.inputs.platform }} ${{ github.event.inputs.lane }} --env ${{ github.event.inputs.environment }}

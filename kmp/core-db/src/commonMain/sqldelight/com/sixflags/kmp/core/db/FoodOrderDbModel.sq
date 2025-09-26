@@ -1,0 +1,38 @@
+CREATE TABLE FoodOrderDbModel(
+    id TEXT NOT NULL PRIMARY KEY,
+    orderNumber TEXT NOT NULL,
+    orderTimestamp INTEGER NOT NULL,
+    parkId INTEGER NOT NULL,
+    restaurantId INTEGER NOT NULL,
+    restaurantName TEXT NOT NULL,
+    restaurantImage TEXT,
+    arrivalTime TEXT NOT NULL,
+    subTotal INTEGER NOT NULL,
+    discount INTEGER NOT NULL,
+    taxes INTEGER NOT NULL,
+    total INTEGER NOT NULL,
+    status TEXT NOT NULL,
+    statusText TEXT NOT NULL
+);
+
+getAllOrders:
+SELECT * FROM FoodOrderDbModel ORDER BY orderTimestamp DESC;
+
+getAllOrdersByPark:
+SELECT * FROM FoodOrderDbModel WHERE parkId = ? ORDER BY orderTimestamp DESC;
+
+getOrderById:
+SELECT * FROM FoodOrderDbModel WHERE id = ? LIMIT 1;
+
+getOrdersByIds:
+SELECT * FROM FoodOrderDbModel WHERE id IN ?;
+
+insertUpdateOrder:
+INSERT OR REPLACE INTO FoodOrderDbModel(id, orderNumber, orderTimestamp, parkId, restaurantId, restaurantName, restaurantImage, arrivalTime, subTotal, discount, taxes, total, status, statusText)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+removeOrder:
+DELETE FROM FoodOrderDbModel WHERE id = ?;
+
+removeAllOrders:
+DELETE FROM FoodOrderDbModel;

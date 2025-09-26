@@ -1,0 +1,4 @@
+import kotlin.Boolean;
+
+ALTER TABLE FolioRedeemableDbModel ADD COLUMN passTypeId INTEGER;
+ALTER TABLE FolioRedeemableDbModel ADD COLUMN isAllParkPassport INTEGER AS Boolean;

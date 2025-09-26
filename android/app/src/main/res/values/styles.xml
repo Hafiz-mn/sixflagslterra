@@ -1,0 +1,14 @@
+<resources>
+
+    <style name="SixFlags.Theme.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/colorPrimary</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_placeholder</item>
+        <item name="postSplashScreenTheme">@style/SixFlags.Theme.Main</item>
+    </style>
+
+    <style name="SixFlags.Theme.Main" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/colorPrimary</item>
+        <item name="android:statusBarColor">@color/colorPrimary</item>
+    </style>
+
+</resources>

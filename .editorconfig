@@ -1,0 +1,12 @@
+# https://editorconfig.org/
+# This configuration is used by ktlint when spotless invokes it
+[*.{kt,kts}]
+ij_kotlin_allow_trailing_comma = true
+ij_kotlin_allow_trailing_comma_on_call_site = true
+
+ktlint_experimental = disabled
+ktlint_function_naming_ignore_when_annotated_with = Composable, Test
+ktlint_standard_multiline-expression-wrapping = disabled
+ktlint_ignore_back_ticked_identifier = false
+ktlint_standard_function-naming = disabled
+ktlint_code_style = ktlint_official # or intellij_idea or android_studio

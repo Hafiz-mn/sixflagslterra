@@ -1,0 +1,14 @@
+DROP TABLE IF EXISTS GamingReservationDbModel;
+
+CREATE TABLE GamingReservationDbModel(
+    id INTEGER NOT NULL PRIMARY KEY,
+    firstName TEXT NOT NULL,
+    lastName TEXT NOT NULL,
+    email TEXT NOT NULL,
+    phone TEXT NOT NULL,
+    age INTEGER AS Int NOT NULL,
+    startTime TEXT NOT NULL,
+    endTime TEXT NOT NULL,
+    stationType INTEGER AS Int NOT NULL,
+    location TEXT
+);

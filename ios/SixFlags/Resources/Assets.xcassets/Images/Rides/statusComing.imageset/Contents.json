@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "statusComing.pdf",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

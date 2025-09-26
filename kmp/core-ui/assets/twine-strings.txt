@@ -1,0 +1,2535 @@
+[[General]]
+    [Action.Done]
+        en = Done
+	    es = OK
+	    fr = OK
+    [Action.Next]
+        en = Next
+	    es = Próximo
+	    fr = Suivant
+    [Action.Continue]
+        en = Continue
+        es = Continuar
+        fr = Continuer
+    [Action.SeeAll]
+        en = See all
+	    es = Ver todo
+	    fr = Voir tous
+    [CTA.Continue]
+        en = Continue
+        es = Continuar
+        fr = Continuer
+    [Action.OK]
+        en = OK
+	    es = Aprobado
+        fr = OK
+    [Action.Okay]
+        en = Okay
+	    es = Aprobado
+	    fr = OK
+    [Action.Cancel]
+        en = Cancel
+        es = Cancelar
+        fr = Annuler
+    [General.AppVersion]
+        en = Version: %s
+        es = Versión: %s
+        fr = Version: %s
+    [General.NoResultsFound]
+        en = No results found for "%s"
+        es = No hay resultados para "%s"
+        fr = Aucun résultat pour "%s"
+    [Action.OpenMap]
+        en = Go to map
+	    es = Abrir mapa
+        fr = Voir la carte
+    [Action.EnableCamera]
+        en = Enable Camera
+	    es = Cámara abierta
+        fr = Activer l'Appareil Photo
+    [General.AppName]
+        en = Six Flags
+	    es = Six Flags
+	    fr = Six Flags
+    [General.UploadPass]
+        en = Upload Your Pass
+        es = Carga tu Pase
+        fr = Ajouter un Passeport
+    [General.Open]
+        en = Open
+	    es = Abierto
+	    fr = Ouvrir
+    [General.Error]
+        en = Something went wrong
+        es = Algo Pasó
+        fr = Erreur
+    [General.DotSeparator]
+        en = `  •  `
+    [General.Close.ContentDesc]
+        en = Close
+	    fr = Fermer
+	    es = Finalizar
+    [General.Back.ContentDesc]
+        en = Back
+	    fr = Retour
+	    es = Volver
+    [General.Action.Retry]
+        en = Try Again
+        es = Intenta nuevamente
+        fr = Réessayer
+    [General.Error.ContentLoadFail]
+        en = Couldn't load data
+        es = No se descargan datos
+        fr = Erreur de connexion
+    [Action.GetDirections]
+        en = Get Directions
+        es = Cómo llegar
+        fr = Directions
+    [General.Error.NoTimeslot]
+        en = Restaurant is currently not taking orders.
+        es = El restaurante actualmente no está tomando pedidos.
+        fr = Ce restaurant ne prend pas de commandes pour le moment.
+    [General.SearchQueryResult.Singular]
+        en = %s result for "%s"
+ 	    fr = %s résultat pour "%s"
+	    es = %s resultados para "%s"
+    [General.SearchQueryResult.Plural]
+        en = %s results for "%s"
+ 	    fr = %s résultats pour "%s"
+	    es = %s resultados para "%s"
+    [General.UpdateRequired.Title]
+        en = Update required
+	    fr = Mise à jour requise
+	    es = Actualización requerida
+    [General.UpdateRequired.Message]
+        en = An app update is required to continue using the app.
+        fr = Mise à jour requise pour utiliser l’appli.
+        es = Se requiere actualización para continuar.
+    [Action.Update]
+        en = Update
+	    fr = Mettre à jour
+	    es = Modernizar
+    [General.Action.Proceed]
+        en = Proceed
+        fr = Procéder
+        es = Proceder
+    [General.PullRefresh]
+        en = PULL TO REFRESH
+	    fr = RAFRAICHIR
+	    es = ACTUALIZAR
+    [General.Refresh]
+        en = REFRESH
+        fr = RAFRAICHIR
+        es = ACTUALIZAR
+    [Action.Calendar]
+        en = Calendar
+	    fr = Calendrier
+	    es = Calendario
+    [GoogleWallet.TierLevel.Membership]
+        en = Membership Pass Level
+    [GoogleWallet.TierLevel.Standard]
+        en = Pass Level
+
+[[Common]]
+    [Common.ViewRide.Label]
+        en = View Ride
+	    es = Ver paseo
+        fr = Voir Manège
+    [Common.ViewMenu.Label]
+        en = View Menu
+	    es = Ver menú
+        fr = Voir Menu
+    [Common.ViewEvent.Label]
+        en = View Event
+	    es = Ver evento
+        fr = Voir Événement
+    [Common.ViewShop.Label]
+        en = View Shop
+        fr = Voir Boutique
+        es = Ver tienda
+    [Common.Or.Label]
+        en = Or
+        fr = Ou
+        es = Ou
+
+[[Dates]]
+    [Date.Range.Content]
+        en = %s - %s
+    [Date.Today.Content]
+        en = Today
+	    es = El hoy
+        fr = Aujourd’hui
+
+[[Error]]
+    [Error.Default.FailedConnection]
+        en = Unable to connect to servers. Please try again later.
+        fr = Impossible de se connecter. Réessayer plus tard.
+        es = No se puede conectar a los servidores. Por favor, inténtelo de nuevo más tarde.
+    [Error.Default.Unauthorized]
+        en = Your login session has expired. Please login again to continue
+        fr = Votre session à expirée. Reconnecter vous.
+        es = Su sesión de inicio de sesión ha caducado. Por favor inicie sesión de nuevo para continuar
+    [Error.Default.General]
+        en = Oops! Looks like something has gone wrong. Please try again.
+        fr = Oups! Une erreur s’est produite. Réessayer.
+        es = ¡Ups! Parece que algo salió mal. Inténtalo de nuevo.
+    [Error.Default.InvalidEmail]
+        en = Please enter a valid email address
+        fr = Entrer une adresse courriel valide
+        es = Por favor, ingresa una dirección de correo electrónico válida
+    [Error.Default.InvalidPhoneNumber]
+        en = Please enter a valid phone number
+        es = Por favor ingrese un número de teléfono válido
+        fr = Entrer un numéro valide
+    [Error.Default.FieldRequired]
+        en = This field is required
+        es = Este campo es obligatorio
+        fr = Champ requis
+    [Error.Default.LicensePlate]
+        en = License plates entries should not include "-" or a space
+        es = Las entradas de matrículas no deben incluir "-" ni espacio
+        fr = Les entrées de plaques d'immatriculation ne doivent pas inclure de "-" ni d'espace
+    [Error.Loading.Action]
+        en = Try Again
+        es = Intenta nuevamente
+        fr = Réessayer
+
+[[MyPasses]]
+    [MyPasses.PassType.Gold]
+        en = %s Gold Pass
+        es = %s Pase de oro
+        fr = %s Passeport Or
+    [MyPasses.PassType.Day]
+        en = %s Day Pass
+        es = %s Pase diario
+        fr = %s Billet d’un Jour
+    [MyPasses.PassType.Diamond]
+        en = %s Diamond Pass
+        es = %s Pase Diamante
+        fr = %s Passeport Diamant
+    [MyPasses.PassType.Platinum]
+        en = %s Platinum Pass
+        es = %s Pase Platino
+        fr = %s Passeport Platine
+    [MyPasses.PassType.Generic]
+        en = %s Pass
+        es = %s El pase
+        fr = %s Passeport
+    [MyPasses.Header.Caption]
+        en = Upload, View, Scan your passes
+        es = Carga, Revisa y Escanea tus pases
+        fr = Télécharger, Visualiser et Scanner vos passeports
+    [MyPasses.Header.Title]
+        en = My Passes & Add-ons
+        es = Mis Pases y Complementos
+        fr = Mes Passeports et Produits complémentaires
+    [MyPasses.Content.PassesHeader]
+        en = Tickets & Passes
+        es = Boletos y Pases
+        fr = Billets & Passeports
+    [MyPasses.Content.AddOnsHeader]
+        en = Add-Ons
+        es = Complementos
+        fr = Modules complémentaires
+    [MyPasses.Content.AddOnsCaption]
+        en = Make the most out of your passes
+        es = Aprovecha al máximo tus pases
+        fr = Profiter au max de vos passeports
+    [MyPasses.EmptyState.Header]
+        en = No Passes Found
+        es = No se encontraron Pases
+        fr = Aucun Passeport trouvé
+    [MyPasses.EmptyState.Caption]
+        en = You do not have any passes just yet, click below to explore options
+        es = Aún no cuentas con boletos o pases, da click abajo para ver opciones
+        fr = Vous n'avez pas encore de billets ou de passeports
+    [MyPasses.EmptyState.Action]
+        en = Buy Tickets & Passes
+        es = Comprar Boletos y Pases
+        fr = Acheter Billets & Passeports
+    [MyPasses.PassContent.ValidUntil]
+        en = Valid until %s
+        es = Válido hasta %s
+        fr = Valide jusqu’au %s
+    [MyPasses.PassContent.Action]
+        en = Benefits
+        es = Beneficios
+        fr = Avantages
+    [MyPasses.PassContent.FrightFest.Title]
+        en = Fright Fest EXTREME Ticket
+        fr = Billet du Festival de la Frayeur
+    [MyPasses.PassContent.Benefit.FrightFest]
+        en = Fright Fest EXTREME Access
+    [MyPasses.TicketContent.Name]
+        en = Gaming House
+    [MyPasses.TicketContent.Details]
+        en = %s | %s
+    [MyPasses.TicketContent.Action]
+        en = Details
+        es = los datos
+        fr = Détails
+    [MyPasses.TicketContent.PresentedBy]
+        en = Presented by Coca Cola®
+	    es = Presentado por Coca Cola®
+        fr = Presenté par Coca Cola®
+    [MyPasses.Notification.CopiedToClipboard]
+        en = Copied to clipboard
+        es = Copiado al portapapeles
+        fr = Copié
+    [MyPasses.Filter.All]
+        en = All (%s)
+	    es = Todo (%s)
+	    fr = Tous (%s)
+    [MyPasses.Filter.Season]
+        en = Season (%s)
+        es = La época (%s)
+        fr = Saison (%s)
+    [MyPasses.Filter.Day]
+        en = Day (%s)
+        es = Día (%s)
+        fr = Jour (%s)
+    [MyPasses.Filter.Event]
+        en = Event (%s)
+        es = el acontecimiento (%s)
+        fr = Évènement
+    [MyPasses.Alert.PassUpdated]
+        en = Congratulations! Your pass has been updated below. Enjoy it
+        es = ¡Felicidades! Su pase ha sido actualizado a continuación. Disfrútala
+        fr = Félicitations! Votre passeport a été mis à jour. Profitez-en
+    [MyPasses.Pill.Updated]
+        en = Updated
+        fr = Actualisé
+        es = Actualizado
+    [MyPasses.Error.AddWallet]
+        en = Failed to add pass to wallet
+        es = No se pudo agregar el pase a la billetera
+        fr = Erreur lors de l’ajout à Cartes
+
+[[MyPictures]]
+   [MyPictures.AddOn.Title]
+        en = PICTURE PASS
+        es = PASE DE FOTOS
+        fr = Passe Photo
+   [MyPictures.AddOn.Subtitle]
+        en = Snap Your Thrills
+        es = Captura tus emociones
+        fr = Capturez vos émotions
+   [MyPictures.AddOn.CTA]
+        en = Buy it now
+        es = Comprar Ahora
+        fr = Acheter maintenant
+   [MyPictures.Header.Title]
+        en = My Photos & Videos
+        es = Mis Fotos y Videos
+        fr = Mes Photos et Vidéos
+
+[[PassBenefits]]
+    [PassBenefits.Parking.Title]
+        en = Pass Holder Parking
+        es = Estacionamiento para titulares de pases
+        fr = Passeport Stationnement
+    [PassBenefits.Parking.ActiveCaption]
+        en = General parking active
+        es = Estacionamiento general activo
+        fr = Stationnement Régulier actif
+    [PassBenefits.Parking.InactiveCaption]
+        en = Anytime
+        es = En cualquier momento
+        fr = À tout moment
+    [PassBenefits.FlashPass.Title]
+        en = Flash Pass Upgrade Options
+        es = Opciones del Pase Flash
+        fr = Option Passe Flash
+    [PassBenefits.FlashPass.Caption]
+        en = Don't waste your time in line!
+	    es = ¡No pierdas tu tiempo en la fila!
+        fr = Ne faite plus la queue
+    [PassBenefits.DiningPlan.InactiveTitle]
+        en = Deluxe Dining Upgrade Options
+        es = Opciones de mejora de comedor de lujo
+        fr = Option Passeport Resto
+    [PassBenefits.DiningPlan.InactiveCaption]
+        en = Enjoy great food at a lower cost
+        es = Disfrute de una excelente comida a un costo menor
+        fr = Profitez à petit prix
+    [PassBenefits.DiningPlan.ActiveTitle]
+        en = Dining Plan
+        es = Plan de comidas
+        fr = Passport Resto
+    [PassBenefits.DiningPlan.ActiveCaption]
+        en = Active
+        es = Activo
+        fr = Actif
+    [PassBenefits.Offers.Title]
+        en = Special Offers
+        es = Ofertas Especiales
+        fr = Offres Spéciales
+    [PassBenefits.Offers.Empty.State.Header]
+        en = No Coupons Yet
+        es = Aún no hay cupones
+        fr = Pas encore de coupons
+    [PassBenefits.Offers.Empty.State.Content]
+        en = It appears there are no offers for you at this time. Make sure to check back frequently for special offers, created just for you!
+        es = Parece que no hay ofertas para ti en este momento. ¡Asegúrese de revisar con frecuencia las ofertas especiales, creadas solo para usted!
+        fr = Pas encore de coupons. Il semble qu'il n'y ait pas d'offres pour vous en ce moment. Assurez-vous de vérifier fréquemment les offres spéciales, créées juste pour vous!
+    [PassBenefits.Offers.Error.Message]
+        en = Couldn't load data
+        es = No se pudieron cargar los datos
+        fr = Impossible de charger les données
+    [PassBenefits.Offers.AdmissionsTitle]
+        en = Admissions
+        es = Admisión
+        fr = Admissions
+    [PassBenefits.Offers.AttractionsTitle]
+        en = Attractions
+        es = La atracción
+        fr = Manèges
+    [PassBenefits.Offers.DiningTitle]
+        en = Dining
+        es = Comida
+        fr = Repas
+    [PassBenefits.Offers.GamesTitle]
+        en = Games
+        es = Juegos
+        fr = Jeux
+    [PassBenefits.Offers.RetailTitle]
+        en = Retail & Sponsor
+        es = Minorista
+        fr = Magasins
+    [PassBenefits.Offers.Other]
+        en = Other
+        es = Otro
+        fr = Autre
+    [PassBenefits.Offers.Anytime]
+        en = Anytime
+        es = En cualquier momento
+        fr = À tout moment
+    [PassBenefits.Action.Terms]
+        en = Terms & Conditions
+        es = Términos y Condiciones
+        fr = Termes & Conditions
+    [PassBenefits.Content.BenefitsTitle]
+        en = %s Benefits
+        es = %s Beneficios
+        fr = %s Avantages
+    [PassBenefits.Content.UpgradeTitle]
+        en = Pass Upgrade Options
+        es = Opciones de complementos
+        fr = Options complémentaires
+    [PassBenefits.EmptyContent.SpecialOffers]
+        en = No special offers available for this pass
+        es = No hay ofertas especiales disponibles para este pase
+        fr = Pas d’offres spéciales pour ce passeport
+    [PassBenefits.RemovePass]
+        en = Remove %s
+        es = Eliminar %s
+        fr = Retirer %s
+    [PassBenefits.RemovePass.Dialog.Header]
+        en = Remove Pass
+        es = Eliminar Pase
+        fr = Supprimer le laissez-passer
+    [PassBenefits.RemovePass.Dialog.Content]
+        en = Are you sure you want to remove your %s - %s?
+        es = ¿Estás seguro de que quieres eliminar tu %s - %s?
+        fr = Etes-vous sûr de vouloir supprimer votre %s - %s?
+    [PassBenefits.RemovePass.Dialog.Success]
+        en = Your %s - %s is removed from this device
+        es = Tu %s - %s se eliminó de este dispositivo
+        fr = Votre %s - %s est supprimé de cet appareil
+    [PassBenefits.Content.PassBenefitsTitle]
+        en = Benefits Included with Pass
+        es = Beneficios incluídos con el pase
+        fr = Avantages inclus avec le Pass
+    [PassBenefits.Content.UpgradeSubTitle]
+        en = Clicking "Upgrade" will open up the detail page
+        es = Al hacer click en "Actualizar" se abrirá la página de detalles.
+        fr = En cliquant sur "Mise à niveau", vous ouvrirez la page de détails
+    [PassBenefits.Content.Upgrade.Button]
+        en = Upgrade
+        es = Mejora
+        fr = Mise à niveau
+[[Splash]]
+    [ContentDesc.Logo]
+        en = Logo
+
+[[Onboarding]]
+    [ValueProp.Navigation.Caption]
+        en = Simple Navigation
+        es = Navegación Simple
+        fr = Navigation Simplifiée
+    [ValueProp.Navigation.Title]
+        en = Move Around the Park\nWith Ease
+        es = Muévete alrededor del parque con facilidad
+        fr = Déplacez-vous facilement dans le parc
+    [ValueProp.Navigation.Description]
+        en = Navigate to any attraction or point-of-interest from any location in the park
+        es = Dirígete a cualquier atracción o punto de interés desde cualquier ubicación del parque
+        fr = Naviguez vers n'importe quelle attraction ou point d'intérêt
+    [ValueProp.Awareness.Caption]
+        en = Be in the know
+        es = Quédate al pendiente
+        fr = Restez au courant
+    [ValueProp.Awareness.Title]
+        en = Updates at Your\nFingertips
+        es = Actualizaciones a tu Alcance
+        fr = Mises à jour à portée de main
+    [ValueProp.Awareness.Description]
+        en = Be the first to know about ride closures, wait times, and the latest park updates
+        es = Sé el primero en saber cierres de juegos mecánicos, tiempos de espera y las últimas actualizaciones del parque
+        fr = Soyez les 1ers informés des fermetures de manèges, des temps d'attente et des dernières infos
+    [ValueProp.Personalization.Caption]
+        en = An app that works for you
+        es = Una app hecha para ti
+        fr = Une appli qui vous rend service
+    [ValueProp.Personalization.Title]
+        en = Your Personal Six Flags\nExperience
+        es = Tu propia experiencia Six Flags
+        fr = Votre expérience Six Flags
+    [ValueProp.Personalization.Description]
+        en = Share your location to maximize your Six Flags park visits, earn rewards, and get timely notifications.
+        es = Comparte tu ubicación para maximizar tus visitas en parques de Six Flags, gana recompensas y recibe notificaciones.
+        fr = Partagez votre position pour maximiser votre visite, gagnez des récompenses et recevez des notifications en temps opportun.
+
+[[AwayFromPark]]
+    [AwayFromPark.Header.Caption]
+        en = Welcome to
+        es = Bienvenido a
+        fr = Bienvenue à
+    [AwayFromPark.Header.Title]
+        en = Six Flags
+    [AwayFromPark.Header.Action]
+         en = Select Park
+         es = Selecciona el parque
+         fr = Sélectionnez un parc
+    [AwayFromPark.FlashPassContent.SkipLine]
+        en = Wait less, ride more
+        es = Menos espara, más diversión
+        fr = Attendez moins, profitez plus
+    [AwayFromPark.FlashPassContent.Title]
+        en = THE FLASH Pass
+        es = Flash Pass
+        fr = Passe FLASH
+    [AwayFromPark.FlashPassContent.Caption]
+        en = Buy it now
+        es = Comprar Ahora
+        fr = Acheter maintenant
+    [AwayFromPark.SelectPark.Heading]
+        en = Begin your adventure
+        es = Comienza tu aventura
+        fr = Débutez votre aventure
+    [AwayFromPark.TicketBlockContent.Title]
+        en = All Our Tickets & Passes
+        es = Nuestros Boletos y Pases
+        fr = Tous nos Billets & Passeports
+    [AwayFromPark.TicketBlockContent.Caption]
+        en = Buy Tickets & Passes
+        es = Comprar Boletos y Pases
+        fr = Acheter Billets & Passeports
+    [AwayFromPark.SelectParkContent.Title]
+        en = Select Park
+        es = Selecciona el parque
+        fr = Sélectionnez un parc
+    [AwayFromPark.SelectParkContent.Caption]
+        en = Personalize your experience
+        es = Personaliza tu experiencia
+        fr = Personnalisez votre expérience
+    [AwayFromPark.SelectParkContent.Header]
+        en = Begin your adventure
+        es = Comienza tu aventura
+        fr = Débutez votre aventure
+    [AwayFromPark.ParksRowContent.ExploreHeader]
+        en = Explore parks near you
+        es = Explora parques cerca de ti
+        fr = Explorez nos parcs autour de vous
+    [AwayFromPark.ParksRowContent.ExploreCaption]
+        en = Explore our parks
+        es = Explorar nuestros parques
+        fr = Explorez nos parcs
+    [AwayFromPark.ParksRowYoureNear.Header]
+        en = You're near our parks
+        es = Estás cerca de nuestros parques
+        fr = Nos parcs sont proches
+    [AwayFromPark.ParksRowYoureNear.Caption]
+        en = It looks like you're near %s Six Flags parks. Let us know which park you're visiting
+        es = Parece que estás cerca de %s Six Flags. Háganos saber qué parque está visitando
+        fr = On dirait que vous êtes près de %s Six Flags. Quel parc visitez-vous?
+    [AwayFromPark.ParksRowYourPark.Header]
+        en = Your park
+        es = Tu parque
+        fr = Votre parc
+    [AwayFromPark.ParksRowYourPark.Caption]
+        en = Find out more about it
+        es = Descubre más acerca de esto
+        fr = Découvrez en plus
+    [AwayFromPark.ParksRowMayLike.Header]
+        en = Parks you'll love
+        es = Parques que te encantarán
+        fr = Parcs que vous allez aimer
+    [AwayFromPark.ParksRowOtherParks.Header]
+        en = Other parks you'll love'
+        es = Otros parques que te encantarán
+        fr = Autres parcs que vous allez aimer
+    [AwayFromPark.ParksRow.Action]
+        en = Explore Park
+        es = Explorar parque
+        fr = Explorez le parc
+    [AwayFromPark.ParksRowCaption.Location]
+        en = %s Miles away  •   %s, %s
+        es = %s Kilómetros de distancia  •   %s, %s
+        fr = %s km de distance  •   %s, %s
+    [AwayFromPark.ParksRowCaption.Hours]
+        en = %s – %s %s
+    [AwayFromPark.MyPassesContent.Title]
+        en = My Passes
+        es = Mis pases
+        fr = Mes Passeports
+    [AwayFromPark.MyPassesContent.Caption]
+        en = Tap to open it
+        es = Toque para abrir
+        fr = Taper pour ouvrir
+    [AwayFromPark.AccessibilityContent.Title]
+        en = Accessibility
+        es = Accesibilidad
+        fr = Accessibilité
+    [AwayFromPark.AccessibilityContent.Caption]
+        en = Our Attraction Access Program
+        es = Programa de Acceso a las atracciones
+        fr = Passeport d'accessibilité aux attractions
+    [AwayFromPark.Accessibility.Action]
+        en = View the guide
+        es = Ver Guía
+        fr = Voir guide
+    [AwayFromPark.PlanVisitContent.Header]
+        en = Plan Your Visit
+        es = Planea tu Visita
+        fr = Planifiez votre visite
+    [AwayFromPark.PlanVisitContent.Caption]
+        en = More info about our parks
+        es = Más información de parques
+        fr = Plus d'infos à propos de nos parcs
+    [AwayFromPark.PlanVisitAction.HealthSafety]
+        en = Health & Safety Guide
+        es = Guía de Salud y Seguridad
+        fr = Plan de santé et sécurité
+    [AwayFromPark.PlanVisitAction.GuestSafety]
+        en = Guest Safety
+        es = Seguridad de los Visitantes
+        fr = Sécurité des visiteurs
+    [AwayFromPark.PlanVisitAction.ParkPolicies]
+        en = Park Policies
+        es = Políticas del Parque
+        fr = Politiques et règlements
+    [AwayFromPark.PlanVisitAction.FAQ]
+        en = FAQ
+        es = Preguntas Frecuentes
+	    fr = FAQ
+    [AwayFromPark.LocationServiceHeader.PartOne]
+        en = Enable location service
+        es = Habilita los servicios de ubicación
+        fr = Activez le service de localisation
+    [AwayFromPark.LocationServiceHeader.PartTwo]
+        en = ` in Settings to get directions and check-ins.`
+        es = ` en Configuración para obtener indicaciones y registros.`
+        fr = ` dans les paramètres pour obtenir les directions et les inscriptions.`
+    [AwayFromPark.Events.Header]
+        en = Special Events
+        es = Eventos Especiales
+        fr = Événements Spéciaux
+    [AwayFromPark.Events.Caption]
+        en = Featured at Six Flags parks
+        es = Destacado en Six Flags
+        fr = En vedette dans nos parcs
+
+[[Home]]
+    [Home.Header.Open]
+        en = Open
+        es = Abierto
+        fr = Ouvert
+    [Home.Header.Caption]
+        en = Welcome to
+        es = Bienvenido a
+        fr = Bienvenue à
+    [Home.MapCTA.Content]
+        en = Open Map
+        es = Abrir mapa
+        fr = Voir la carte
+    [Home.MapPopup.ComingSoon]
+        en = New Interactive map is coming soon. Keep your eyes peeled!
+        es = ¡Próximamente podrás encontrar nuevo mapa interactivo!
+        fr = Nouvelle carte interactive à venir!
+    [Home.MapPopup.ExperienceNewMap]
+        en = Experience our new interactive map
+        es = Descubre nuestro nuevo mapa interactivo
+        fr = Essayez notre nouvelle carte interactive
+    [Home.EventsContent.Title]
+        en = Special Events
+        es = Eventos especiales
+        fr = Évènement Spéciaux
+    [Home.EventsContent.Caption]
+        en = Save the date!
+	    es = ¡Reserva!
+        fr = À vos agendas
+    [Home.EventsLimitedSeating.Caption]
+        en = Limited Seat
+        es = Asiento limitado
+        fr = Places limités
+    [Home.EventsCTA.BookSlot]
+        en = Book a Slot
+        es = Reservar
+        fr = Réserver
+    [Home.EventsEndDate.Content]
+        en = Ends: %s
+	      es = Finaliza: %s
+        fr = Fin: %s
+    [Home.EventsContent.Explore]
+        en = Explore
+	    es = Explorar
+	    fr = Explorer
+    [Home.RidesContent.Caption]
+        en = From Mild to Wild
+        es = De infantiles a extremos
+        fr = De paisible à survolté
+    [Home.Rides.WaitTime]
+        en = %s min wait
+        es = %s minutos de espera
+        fr = %s minutes d'attente
+    [Home.RidesContent.Title]
+        en = Rides
+        es = Atracciones
+        fr = Manèges
+    [Home.RidesCTA.ViewRide]
+        en = View Ride
+        es = Ver Paseo
+        fr = Voir Manège
+    [Home.RidesCTA.GetDirections]
+        en = Get Directions
+        es = Cómo llegar
+        fr = Afficher ma commande
+    [Home.RidesFlashPass.Label]
+        en = Flash Pass
+	    es = El Pase FLASH
+	    fr = Passe Flash
+    [Home.RestaurantsContent.Title]
+        en = Dining
+        es = Alimentos
+        fr = Restaurants
+    [Home.RestaurantsContent.Caption]
+        en = Stay Fueled
+        es = Mantente Alimentado
+        fr = Restez énergisés
+    [Home.RestaurantsMobileOrdering.Label]
+        en = Mobile Food Ordering available
+	    es = Pedidos de comida en línea disponibles
+	    fr = Commande via cellulaire disponible
+    [Home.ExploreParkContent.Title]
+        en = Explore the Park
+        es = Explora el Parque
+        fr = Explorez le parc
+    [Home.ExploreParkContent.Caption]
+        en = Pick a category
+        es = Escoge una categoría
+        fr = Choisissez une catégorie
+    [Home.ExploreParkThrillRides.Title]
+        en = Thrill Rides
+        es = Juegos Mecánicos Extremos
+        fr = Sensations Fortes
+    [Home.ExploreParkThrillRides.Caption]
+        en = Would you dare?
+        es = ¿Te atreves?
+        fr = Oseriez-vous?
+    [Home.ExploreParkFamilyRides.Title]
+        en = Family Rides
+        es = Juegos Mecánicos Familiares
+        fr = Intermédiaires
+    [Home.ExploreParkFamilyRides.Caption]
+        en = Fun for all ages
+        es = Diversión para todas las edades
+        fr = Du plaisir pour tous les âges
+    [Home.ExploreParkDining.Title]
+        en = Dining
+        es = Alimentos
+        fr = Restaurants
+    [Home.ExploreParkEvents.Title]
+        en = Events
+        es = Eventos
+        fr = Événements
+    [Home.ExploreParkShows.Title]
+        en = Shows
+	      es = Espectáculos
+        fr = Spectacles
+    [Home.ShopsContent.Title]
+        en = Shops
+	    es = Tiendas
+	    fr = Boutiques
+    [Home.ShopsContent.Caption]
+        en = Bringing home the perfect souvenir
+	    es = Llevar a casa el recuerdo perfecto
+	    fr = Ramenez le souvenir idéal
+    [Home.ShowsContent.Title]
+        en = Shows
+        es = Espectáculos
+        fr = Spectacles
+    [Home.ShowsContent.Caption]
+        en = And more entertainment
+	    es = Y más entretenimiento
+	    fr = Et plus de divertissements
+    [Home.UpcomingReservation.Now]
+        en = Please go now • %s - %s
+	    es = Por favor ve ahora • %s - %s
+	    fr = Allez y maintenant • %s - %s
+    [Home.UpcomingReservation.TimeRemaining]
+        en = %s min to go • %s - %s
+	    es = %s minutos • %s - %s
+	    fr = Dans %s minutes • %s - %s
+    [Home.UpgradePass.Title]
+        en = Upgrade Your Experience
+        fr = Améliorez votre expérience
+    [Home.UpgradePass.Caption]
+        en = Experience more parks, preferred parking, exclusive discounts, and more when you upgrade today!
+        fr = Découvrez davantage de parcs, bénéficiez d'un stationnement privilégié, de réductions exclusives et bien plus encore en procédant à un surclassement!
+    [Home.UpgradePass.CTA]
+        en = Upgrade Now
+        fr = Surclassement maintenant
+	[Home.BuyAnotherPass.CTA]
+        en = Buy Another Pass
+        fr = Acheter un autre passeport
+    [Home.BlackFridayPass.Header]
+        en = Black Friday
+        es = Black Friday
+        fr = Black Friday
+    [Home.BlackFridayPass.Description]
+        en = 55% Off Add-ons
+        es = 55% Off Add-ons
+        fr = 55% de réduction sur les modules complémentaires
+    [Home.BlackFridayPass.Second.Description]
+        en = Up To $20 Off Season Passes
+        es = Up To $20 Off Season Passes
+        fr = Jusqu'à $20 de laissez-passer hors saison
+    [Home.BlackFridayPass.CTA]
+        en = Buy Now
+        es = Comprar ahora
+        fr = Acheter maintenant
+    [Home.Sales.Banner.Header]
+        en =  El Mejor Regalo
+        es =  El Mejor Regalo
+    [Home.Sales.Banner.Description]
+        en = Del 15 al 31 de Diciembre de 2023
+        es = Del 15 al 31 de Diciembre de 2023
+    [Home.Sales.Banner.Subtext]
+        en = ¡Ahorra $600.00 en Platinum Pass 2024!
+        es = ¡Ahorra $600.00 en Platinum Pass 2024!
+    [Home.Sales.Banner.Button]
+        en = Comprar
+        es = Comprar
+    [Home.Sales.Banner.Badge.Text]
+        en = $929.00
+        es = $929.00
+    [Home.Sales.Banner.Badge.Subtext]
+        en = c/u
+        es = c/u
+
+[[SelectPark]]
+    [SelectPark.Content.DistanceToPark]
+        en = %s miles away
+        es = %s Kilómetros de distancia
+        fr = à %s km
+    [SelectPark.Content.CityText]
+        en = %s, %s
+    [SelectPark.Search.Placeholder]
+        en = Search Parks by name
+        es = Búsqueda de parques por nombre
+        fr = Rechercher les parcs par nom
+    [SelectPark.Title]
+        en = Select Park
+        es = Selecciona el parque
+        fr = Sélectionnez un parc
+    [SelectPark.Action.ShowOnMap]
+        en = Show on Map
+        es = Ver en Mapa
+        fr = Afficher sur la carte
+    [SelectPark.Action.BuyPasses]
+        en = Buy Passes
+	    es = Compra
+	    fr = Acheter
+    [Home.Ticket.ContentDesc]
+        en = Tickets
+	    fr = Billets
+	    es = Entradas
+
+[[Park]]
+    [ParkCard.ParkHours]
+        en = Park hours
+        es = Horas
+        fr = Horaires
+    [ParkCard.MilesAway]
+        en = Miles away
+        es = Kilómetros de distancia
+        fr = km de distance
+    [ParkCard.ExplorePark]
+        en = Explore Park
+        es = Explorar parque
+        fr = Explorez le parc
+    [ParkCard.ParkOpen]
+        en = Open
+	    es = Abierto
+	    fr = Ouvert
+    [ParkCard.ParkClosed]
+        en = Closed
+        es = Cerrado
+        fr = Fermé
+
+[[AddOn]]
+    [AddOn.FlashPass.Title]
+        en = Book & Ride
+	    es = Reserva
+	    fr = Réserver
+    [AddOn.FlashPass.Header]
+        en = THE FLASH PASS
+	    es = Flash Pass
+	    fr = Passe FLASH
+    [AddOn.FlashPass.CTA]
+        en = or Buy it Now
+	    es = O comprar
+	    fr = ou Acheter
+    [AddOn.DiningPass.Title]
+        en = Dining Pass
+        es = Plan de Alimentos
+        fr = Passeport Resto
+    [AddOn.DiningPass.Header]
+        en = THE DINING PASS IS BACK
+        es = REGRESA EL PLAN DE ALIMENTO
+        fr = LE PASSEPORT RESTO EST DE RETOUR
+    [AddOn.DiningPass.CTA]
+        en = Fuel your thrills
+        es = Alimenta tu Diversión
+        fr = Faites le plein d'énergie
+    [AddOn.ParkingPass.Title]
+        en = Parking Pass
+        es = Pago de Estacionamiento
+        fr = Billet de stationnement
+    [AddOn.ParkingPass.Header]
+        en = BEST DEAL ON PARKING
+        es = PRE-PAGA TU ESTACIONAMIENTO
+        fr = MEILLEURE OFFRE SUR LE STATIONNEMENT
+    [AddOn.ParkingPass.CTA]
+        en = Buy Parking Passes
+        es = Pagar Estacionamiento
+        fr = Acheter un billet de stationnement
+    [AddOn.SpeedyPass.Content]
+        en = SPEEDY PARKING
+        es = ESTACIONAMIENTO RAPIDO
+        fr = STATIONNEMENT RAPIDE
+    [AddOn.SpeedyPass.Title]
+        en = Speedy Pass
+        es = Pase Rápido
+        fr = Passe Rapide
+    [AddOn.SpeedyPass.CTA]
+        en = Buy Parking Passes
+        es = Comprar pases
+        fr = Acheter des laissez-passer
+    [AddOn.AllParks.Title]
+        en = ALL PARK PASSPORT
+        es = PASAPORTE PARA TODOS LOS PARQUES
+        fr = PASSEPORT TOUS LES PARCS
+    [AddOn.AllParks.Content]
+        en = Access All Parks
+        es = Acceso a todos los parques
+        fr = Accéder à tous les parcs
+    [SpeedyPass.BottomSheet.CTA]
+        en = Buy Speedy Parking
+        es = Comprar Estacionamiento Rápido
+        fr = Acheter un parking rapide
+    [SpeedyPass.BottomSheet.Daily.CTA]
+        en = Buy Daily Speedy Parking
+        es = Comprar Diario Estacionamiento Rápido
+        fr = Acheter un stationnement rapide quotidien
+    [SpeedyPass.BottomSheet.Upload.CTA]
+        en = Upload Season Pass
+        es = Subir pase de temporada
+        fr = Télécharger le pass de saison
+    [SpeedyPass.BottomSheet.Content]
+        en = Pass No. %s
+        es = Pase No. %s
+        fr = Passe No. %s
+    [SpeedyPass.BottomSheet.Select.Text]
+        en = Select a Season Pass
+        es = Seleccione un pase de temporada
+        fr = Sélectionnez un abonnement saisonnier
+    [SpeedyPass.BottomSheet.Text]
+        en = Associate Speedy Parking with one of your Season Passes or buy Daily Speedy Parking
+        es = Asocia Speedy Parking con uno de tus pases de temporada o compra Speedy Parking diario
+        fr = Associez Speedy Parking à l’un de vos Pass Saisonniers ou achetez Daily Speedy Parking
+    [SpeedyPass.BottomSheet.Alert.Title]
+        en = No Season Passes Found
+        es = No se encontraron pases de temporada
+        fr = Aucun abonnement saisonnier trouvé
+    [SpeedyPass.BottomSheet.Alert.Content]
+        en = Upload your Season Pass and then you'll be able to link the Speedy Parking Pass to any Season Passes
+        es = Cargue su Pase de temporada y luego podrá vincular el Pase Speedy Parking a cualquier Pase de temporada
+        fr = Téléchargez votre Season Pass et vous pourrez ensuite lier le Speedy Parking Pass à n'importe quel Season Pass
+    [SpeedyPass.Alert.Title]
+        en = Pass number copied
+        es = Número de pase copiado
+        fr = Numéro de passe copié
+    [SpeedyPass.Alert.Content]
+        en = Your Pass number (%s) has been copied to your clipboard, you can paste it in the next screen.
+        es = Su número de Pase (%s) ha sido copiado a su portapapeles, puede pegarlo en la siguiente pantalla.
+        fr = Votre numéro de Pass (%s) a été copié dans votre presse-papiers, vous pouvez le coller dans l'écran suivant.
+    [AddOn.SpeedyPass.Header]
+        en = Speedy Parking Active
+        es = Estacionamiento Rápido activo
+        fr = Stationnement rapide actif
+    [AddOn.SpeedyPass.Edit.CTA]
+        en = Edit License Plate
+        es = Editar matrícula
+        fr = Modifier la plaque d'immatriculation
+    [AddOn.SpeedyPass.Edit.Hint]
+        en = License Plate
+        es = Matrícula
+        fr = Plaque d'immatriculation
+    [AddOn.SpeedyPass.BottomSheet.Header]
+        en = Speedy Parking
+        es = Estacionamiento Rápido
+        fr = Stationnement Rapide
+    [AddOn.SpeedyPass.BottomSheet.Subtext]
+        en = Select the license plate you'd like to change to edit it, change it and tap “Enter" to save it.
+        es = Seleccione la matrícula que desea cambiar para editarla, cámbiela y toque "Entrar" para guardarla.
+        fr = Sélectionnez la plaque d'immatriculation que vous souhaitez modifier pour la modifier, modifiez-la et appuyez sur « Entrée » pour l'enregistrer.
+    [AddOn.SpeedyPass.Edit.BottomSheet.Subtext]
+        en = Edit the license plate and tap “Enter’ to save it.
+        es = Edite la matrícula y toque "Entrar" para guardarla.
+        fr = Modifiez la plaque d'immatriculation et appuyez sur « Entrée » pour l'enregistrer.
+    [Speedy.Edit.Times.Text]
+        en = You can update your license plate up to 2 times a calendar month. Once your license plate is registered, changes will be displayed shortly.
+        es = Puede actualizar su matrícula hasta 2 veces al mes calendario. Una vez que su matrícula esté registrada, los cambios se mostrarán en breve.
+        fr = Vous pouvez mettre à jour votre plaque d'immatriculation jusqu'à 2 fois par mois civil. Une fois votre plaque d'immatriculation enregistrée, les modifications seront affichées sous peu.
+    [AddOn.LicensePlate.EditForm.One]
+        en = License 1
+        es = Licencia 1
+        fr = Permis 1
+    [AddOn.LicensePlate.EditForm.Two]
+        en = License 2
+        es = Licencia 2
+        fr = Permis 2
+    [AddOn.LicensePlate.EditForm.Save.CTA]
+        en = Save Changes
+        es = Guardar Cambios
+        fr = Sauvegarder les modifications
+
+[[Cuisines]]
+    [Cuisine.American.Label]
+        en = American
+        es = Americana
+	    fr = Américain
+    [Cuisine.Mexican.Label]
+        en = Mexican
+        es = Mexicana
+	    fr = Méxicain
+    [Cuisine.Italian.Label]
+        en = Italian
+        es = Italiana
+	    fr = Italien
+    [Cuisine.Healthy.Label]
+        en = Healthy
+        es = Saludable
+	    fr = Léger
+    [Cuisine.Sweets.Label]
+        en = Sweets
+        es = Postres
+	    fr = Sucreries
+    [Cuisine.Snacks.Label]
+        en = Snacks
+	    fr = Collations
+    [Cuisine.Bar.Label]
+        en = Bar
+	    fr = Bar
+    [Cuisine.Asian.Label]
+        en = Asian
+	    fr = Asiatique
+    [Cuisine.Classic.Label]
+        en = Classic
+	    fr = Classique
+    [Cuisine.Cafe.Label]
+        en = Cafe
+	    es = Café
+	    fr = Café
+    [Cuisine.Seafood.Label]
+        en = Seafood
+	    fr = Fruits de Mer
+    [Cuisine.Unknown.Label]
+        en = Other
+	    fr = Autre
+	    es = Otro
+
+[[Rides]]
+    [Ride.ThrillRide.Label]
+        en = Thrill ride
+	    es = Extremos
+	    fr = Sensations fortes
+    [Ride.FamilyRide.Label]
+        en = Family ride
+	    es = Familiares
+	    fr = Intermédiaire
+    [Ride.KidsRide.Label]
+        en = Kids ride
+	    es = infantiles
+	    fr = Manège pour enfants
+    [Ride.FrightFestRide.Label]
+        en = Fright Fest ride
+    [Ride.WaterRide.Label]
+        en = Water ride
+	    fr = Aquatique
+    [Ride.MazeRide.Label]
+        en = Maze ride
+	    fr = Labyrinthe
+    [Ride.ScaryRide.Label]
+        en = Scary ride
+	    fr = Manège de la peur
+    [Ride.HipRide.Label]
+        en = Hip ride
+    [Ride.HolidayAttractionRide.Label]
+        en = Holiday Attraction ride
+    [Ride.ThrillRide.Filter.Label]
+        en = Thrill
+        es = Extremos
+        fr = Sensations fortes
+    [Ride.FamilyRide.Filter.Label]
+        en = Family
+        es = familiares
+        fr = Intermédiaires
+    [Ride.KidsRide.Filter.Label]
+        en = Kids
+        es = infantiles
+        fr = Enfants
+    [Ride.ThrillLevel.Max.Label]
+        en = Max
+	    es = Máximo
+	    fr = Max
+    [Ride.ThrillLevel.Moderate.Label]
+        en = Moderate
+	    es = Moderado
+	    fr = Modéré
+    [Ride.ThrillLevel.Mild.Label]
+        en = Mild
+	    es = Leve
+	    fr = Léger
+    [Ride.Live.Label]
+        en = Live
+	    es = en vivo
+	    fr = en direct
+
+[[ScanPass]]
+    [ScanPass.Camera.PermissionCopy]
+        en = Permission to access the device camera is required to enable scanning of your barcode. Alternatively you can enter it manually.
+	    es = Se requiere permiso para acceder a la cámara del dispositivo para escanear su código de barras, o puede ingresarlo manualmente.
+	    fr = L'accès à l'appareil photo est requis pour permettre le scan de votre code-barres. Vous pouvez également le saisir manuellement.
+    [ScanPass.Camera.PermissionRationale]
+        en = Enabling camera access allows you to scan your barcode to easily add your pass
+        es = Activar el acceso a su cámara le permite escanear su código de barras para agregar su pase.
+        fr = L'appareil photo vous permet de numériser votre code-barres pour ajouter facilement votre passeport.
+    [ScanPass.NavHeader.Caption]
+        en = My Passes & Add-ons
+        es = Mis Pases y Complementos
+        fr = Mes Passeports et Produits complémentaires
+    [ScanPass.NavHeader.Title]
+        en = Upload Your Pass
+        es = Carga tu Pase
+        fr = Ajoutez un Passeport
+    [ScanPass.Action.EnterManually]
+        en = Enter number manually
+        es = Ingresar folio manualmente
+        fr = Saisir manuellement
+    [ScanPass.Action.ScanPass]
+        en = Scan your pass
+        es = Escanea tu Pase
+        fr = Scannez votre Passeport
+    [ScanPass.Input.PassNumberHint]
+        en = Pass Number
+        es = Folio de Pase
+        fr = Numéro du Passeport
+    [ScanPass.Input.LastNameHint]
+        en = Last Name
+	    es = El nombre de familia
+	    fr = Nom de famille
+    [ScanPass.Content.ConfirmNameText]
+        en = For your security confirm your last name and add your pass to your Six Flags account
+        es = Por seguridad, confirma tu apellido paterno y agrega el Pase a tu cuenta de Six Flags
+        fr = Pour plus de sécurité, confirmez votre nom de famille pour ajoutez votre Passeport
+    [ScanPass.LookupPass.CTA]
+        en = Look Up with Email and Phone
+	    es = Buscar con correo electrónico y teléfono
+	    fr = Rechercher via Courriel et Tel.
+    [ScanPass.Content.LookupPass]
+        en = Look Up Pass
+        es = Buscar Pase
+        fr = Recherche du Passeport
+    [ScanPass.Content.CantFindBarcode]
+        en = Can't find your barcode?
+        es = ¿No se encuentra tu código de barras? Búscalo
+        fr = Pas de code-barres? Recherchez votre Passeport
+    [ScanPass.Action.ConfirmPass]
+        en = Confirm Your Pass
+        es = Confirma tu Pase
+        fr = Confirmer votre Passeport
+    [ScanPass.Action.AddPass]
+        en = Add Another Pass
+        es = Agregar otro Pase
+        fr = Ajouter un autre Passeport
+    [ScanPass.Action.PurchasePass]
+        en = Purchase a New Pass
+        es = Comprar nuevo Pase
+        fr = Acheter un nouveau Passeport
+    [ScanPass.Content.CantFindInformation]
+        en = Can't find the right information?
+	    es = ¿No puede encontrar información?
+	    fr = Manque d’infos?
+    [ScanPass.Content.HavingIssues]
+        en = Having issues?
+        es = ¿Presentaste algún problema?
+        fr = Des problèmes?
+    [ScanPass.Content.GuestServices]
+        en = Contact Guest Services
+        es = Contacta a nuestro equipo
+        fr = Contactez le service à la clientèle
+    [ScanPass.Content.HasBeenAdded]
+        en = Has been successfully added
+        es = Se agregó exitosamente
+        fr = a été ajouté avec succès
+    [ScanPass.Action.Continue]
+        en = Continue to Park
+        es = Continuar al Parque
+        fr = Continuer vers le parc
+    [ScanPass.Action.TryAgain]
+        en = Try Again
+        es = Inténtalo nuevamente
+        fr = Réessayer
+    [ScanPass.Error.InvalidBarcode]
+        en = Invalid pass. Please scan a valid pass or enter the pass number manually.
+        fr = Passeport invalide. Veuillez scanner un Passeport valide ou entrer le numéro manuellement.
+        es = Pase inválido. Escanee un pase válido o ingrese el número de pase manualmente.
+    [Camera.PermissionRationale]
+        en = Enabling camera access allows you to scan your barcode to easily add your pass
+        es = Habilitar el acceso a la cámara le permite escanear su código de barras para agregar fácilmente su pase
+        fr = L''accès à la caméra vous permet de scanner votre code-barres pour ajouter facilement votre passeport
+    [ScanPass.Error.ExpiredTicket]
+        en = Pass has expired and cannot be added. Please try another pass.
+        fr = Le passport a expiré et ne peut pas être ajouté. Veuillez essayer une autre passe.
+        es = El pase ha caducado y no se puede añadir. Intente con otro pase.
+    [ScanPass.Error.PassAlreadyAdded]
+        en = Pass has already been added to your account.
+        es = El pase ya se ha agregado a su cuenta.
+        fr = Ce Passeport existe déjà sur votre compte.
+    [ScanPass.Error.PassAlreadyUsed]
+        en = The single day ticket %s\nis already used.
+        es = El pase %s\nya se ha usado.
+        fr = Le ticket journalier %s\nest déjà utilisé.
+    [ScanPass.Error.InvalidHomePark]
+        en = Error ! There seems some issue with the pass you are trying to upload. Please contact guest relationships in the park.
+        es = ¡Error! Parece que hay algún problema con el pase que estás intentando subir. Por favor, contacta a relaciones con los huéspedes en el parque.
+        fr = Erreur ! Il semble y avoir un problème avec le passeport que vous essayez de télécharger. Veuillez contacter les relations avec les invités dans le parc.
+    [ScanPass.Alert.UpdatePass]
+        en = This pass has already been added, would you like to proceed with updating it?
+        es = Este pase ya se ha agregado, ¿le gustaría continuar con su actualización?
+        fr = Ce Passeport a déjà été ajouté, souhaitez-vous le mettre à jour ?
+
+[[BottomNavigation]]
+    [BottomNavigation.Park.Label]
+        en = Park
+        es = Parque
+        fr = Parc
+    [BottomNavigation.Rides.Label]
+        en = Rides
+        es = Atracciones
+        fr = Manèges
+    [BottomNavigation.Passes.Label]
+        en = Passes
+        es = Pases
+        fr = Passeports
+    [BottomNavigation.Map.Label]
+        en = Map
+        es = Mapa
+        fr = Carte
+    [BottomNavigation.Dining.Label]
+        en = Dining
+        es = Alimentos
+        fr = Restaurants
+
+[[LookUpPass]]
+    [LookUpPass.NavHeader.Caption]
+        en = My Passes & Add-ons
+        es = Mis Pases y Complementos
+        fr = Mes Passeports et produits complémentaires
+    [LookUpPass.NavHeader.Title]
+        en = Look up pass
+        es = Buscar Pase
+        fr = Recherchez un Passeport
+    [LookUpPass.EnterEmailAndPhone.Content]
+        en = Enter your email and phone number to add your pass to your Six Flags account
+        es = Ingresa tu correo electrónico y número telefónico para agregar el Pase a tu cuenta de Six Flags
+        fr = Saisissez votre adresse courriel et votre numéro de téléphone pour ajouter votre Passeport à votre compte Six Flags
+    [LookUpPass.Email.Placeholder]
+        en = Email
+        es = Correo electrónico
+        fr = Courriel
+    [LookUpPass.PhoneNumber.Placeholder]
+        en = Phone number
+        es = Número Telefónico
+        fr = Numéro de téléphone
+    [LookUpPass.Button.Label]
+        en = Look Up Pass
+	    es =  Buscar Pase
+	    fr = Rechercher un Passeport
+    [LookUpPass.HaveABarcode.Content]
+        en = Have a barcode?
+        es = ¿Tienes el código de barras?
+        fr = Pas de code-barres?
+    [LookUpPass.NoOrders.Message]
+        en = We couldn't find any orders with the email and phone number combination you provided.
+	    es = No hay pedidos disponibles con el correo electrónico y el número de teléfono proporcionados.
+	    fr = Nous n’avons pas trouvé de commandes qui correspondent à ces informations.
+
+[[BuyPass]]
+    [BuyPass.StartingAt.Caption]
+        en = Starting at
+        es = Desde
+        fr = À partir de
+    [BuyPass.Monthly.Caption]
+        en = or %s/month*
+	    es = o %s/mes*
+	    fr = ou %s/mois*
+    [BuyPass.PerMonth.Caption]
+        en = /month
+	    es = mes
+	    fr = /mois
+    [BuyPass.OnlineStarting.Caption]
+        en = Online starting at
+        es = Compra en línea desde
+        fr = À partir de
+    [BuyPass.MonthlyPayments.Caption]
+        en = *after %s initial payment, or a total of %s. Applicable taxes and fees are additional.
+        es = *después del pago inicial de %s, o un total de %s. Los impuestos y cargos aplicables son adicionales.
+        fr = *après un paiement initial de %s, ou un total de %s. Taxes et frais applicables sont en sus.
+    [BuyPass.PassCard.ActionText]
+        en = Benefits
+        es = Beneficios
+        fr = Avantages
+    [BuyPass.SeeOffers.Action]
+        en = See our offers
+        es = Vea nuestras ofertas
+        fr = Voir nos offres
+    [BuyPass.Header.Text]
+        en = Buy Passes and Add-ons
+	    es = Compra de pases y complementos
+	    fr = Acheter Billets & Passeports
+    [BuyPass.SaveMore.Text]
+        en = Save more with groups of 15+
+        es = Ahorra más con grupos +40
+        fr = Économisez avec des groupes de 25+
+    [BuyPass.GroupPassDesc.Text]
+        en = For groups of 15 or more
+        es = Para grupos de 15 o más
+        fr = Pour les groupes de 15 personnes et plus
+    [BuyPass.AllParksPassport.Eligible]
+        en = All Park Passport Eligible
+        es = Todos los pasaportes del parque son elegibles
+        fr = Tous les parcs éligibles au passeport
+    [BuyPass.AllActiveMembership.Includes]
+        en = Includes all active memberships purchased prior to August 14, 2024
+        es = Incluye todas las membresías activas compradas antes del 14 de agosto de 2024
+        fr = Comprend tous les abonnements actifs achetés avant le 14 août 2024
+    [BuyPass.Memberships.Title]
+        en = Memberships
+        es = Membresías
+        fr = Adhésions
+    [BuyPass.Passes.Title]
+        en = Passes
+        es = Pases
+        fr = Pass
+    [BuyPass.Buy.Now.Label]
+        en = Buy Now
+        es = Comprar ahora
+        fr = Acheter maintenant
+
+[[BuyPassDetail]]
+    [BuyPassDetail.Header.Caption]
+        en = Benefits
+        es = Beneficios
+        fr = Avantages
+    [BuyPassDetail.PerMonth.Caption]
+        en = /month
+        es = /mes
+        fr = /mois
+    [BuyPassDetail.OnlineStarting.Caption]
+        en = Online starting at
+        es = Compra en línea desde
+        fr = À partir de
+    [BuyPassDetail.MonthlyPayments.Caption]
+        en = *after %s initial payment, or a total of %s. Applicable taxes and fees are additional.
+        es = *después del pago inicial de %s, o un total de %s. Los impuestos y cargos aplicables son adicionales.
+        fr = *après un paiement initial de %s, ou un total de %s. Taxes et frais applicables sont en sus.
+    [BuyPassDetail.Action.Text]
+        en = Buy Pass
+        es = Comprar Pase
+        fr = Acheter
+    [BuyPassDetail.GroupPass.Title]
+        en = Group Tickets
+	    es = Entradas para grupos
+	    fr = Billets de groupe
+    [BuyPassDetail.ParkingBenefit.Title]
+        en = General Parking
+	    es = Estacionamiento general
+	    fr = Stationnement Régulier
+    [BuyPassDetail.AccessBenefit.Title]
+        en = One day access to %s
+        es = Acceso de un día a %s
+        fr = Accès d’un jour à %s
+    [BuyPassDetail.GroupUpToHundred.Text]
+        en = Groups of 15 to 99
+	    es = Grupos de 40 to 99
+	    fr = Groupes de 25 à 99
+    [BuyPassDetail.GroupBeyondHundred.Text]
+        en = Groups of 100 or more
+	    es = Grupos de 100 o más
+	    fr = Groupes de 100 et plus
+    [BuyPassDetail.TicketProgram.Text]
+        en = Ticket Partner Program
+	    es = Programa de socios
+	    fr = Programme de partenariat
+    [BuyPassDetail.StudentGroups.Text]
+        en = Student and Youth Groups
+	    es = Grupos de estudiantes
+	    fr = Groupes jeunesses
+
+[[OrderDetails]]
+    [OrderDetails.Add.Label]
+        en = Add
+	    es = Agregar
+	    fr = Ajouter
+    [OrderDetails.Added.Label]
+        en = Added
+	    es = Agregado
+	    fr = Ajouté
+    [OrderDetails.EmptyState.Message]
+        en = None of your passes in this order are currently valid.
+	    es = No hay pases válidos para este pedido.
+	    fr = Aucun des passeports dans cette commande n'est valide.
+    [OrderDetails.AddAll.Label]
+        en = Add All
+        es = Agregar Todos
+        fr = Tout ajouter
+
+[[LookUpSuccess]]
+    [LookUpSuccess.MultiPass.SingularTitle]
+        en = %d Pass
+	    es = %d Aprobar
+	    fr = %d Passeport
+    [LookUpSuccess.MultiPass.PluralTitle]
+        en = %d Passes
+	    es = %d Pases
+	    fr = %d Passeports
+    [LookUpSuccess.Subtitle.HasBeenAdded]
+        en = Has been successfully added
+        es = Se agregó exitosamente
+        fr = a été ajouté avec succès
+    [LookUpSuccess.Subtitle.HaveBeenAdded]
+        en = Have been successfully added
+	    es = Agregado exitosamente
+	    fr = ont été ajoutés avec succès
+
+[[NavDrawer]]
+    [NavDrawer.MyParks.Label]
+        en = My Parks
+        es = Mis Parques
+        fr = Mes Parcs
+    [NavDrawer.SeeAllParks.Label]
+        en = See All Parks
+        es = Ver parques
+        fr = Voir tous les parcs
+    [NavDrawer.SixFlagsHome.Label]
+        en = Six Flags Home
+        es = Inicio Six Flags
+        fr = Accueil Six Flags
+    [NavDrawer.NoPasses.Caption]
+        en = You currently do not have any tickets or passes to any parks
+        fr = Vous n'avez actuellement aucun billet ou passeport pour aucun parc
+        es = Actualmente no cuentas con boletos o pases para ningún parque
+    [NavDrawer.BuyPasses.Caption]
+        en = Buy Tickets & Passes
+        es = Comprar Boletos y Pases
+        fr = Achetez Billets & Passeports
+    [NavDrawer.BuyMorePasses.Caption]
+         en = Buy More Passes
+	    es = Comprar más pases
+	    fr = Acheter des Passeports
+    [NavDrawer.PassesCount.Plural]
+        en = %s Passes
+	    es = %s Pases
+	    fr = %s Passeports
+    [NavDrawer.PassesCount.Singular]
+        en = %s Pass
+        es = %s Aprobar
+        fr = %s Passeport
+    [NavDrawer.Help.Label]
+        en = Help
+        es = Ayuda
+        fr = Aide
+    [NavDrawer.GiveFeedback.Label]
+        en = Give Feedback
+        es = Dar opinion
+        fr = Commentaires
+    [NavDrawer.PrivacyPolicy.Label]
+        en = Privacy Policy
+        es = Política de privacidad
+	    fr = Politique de confidentialité
+    [NavDrawer.TermsOfUse.Label]
+        en = Terms of Use
+	    es = Términos de Uso
+	    fr = Conditions d'utilisation
+
+[[Coupons]]
+    [Coupons.ValidUntil.Content]
+        en = Valid until %s
+	    es = Válido hasta %s
+	    fr = Valide jusqu’au %s
+    [Coupons.FutureSeason.Content]
+        en = Valid from %s until %s Season end
+        es = Válido desde %s hasta el fin de temporada %s
+        fr = Valable du %s jusqu'à la fin de la saison %s
+    [Coupons.FutureValid.Content]
+        en = Valid from %s until %s
+        es = Válido desde %s hasta %s
+        fr = Valable du %s au %s
+    [Coupons.Expiration.Label]
+        en = Valid for %s more days
+        es = Válido por %s días más
+        fr = Valable %s jours supplémentaires
+    [Coupons.Today.Expiration.Label]
+        en = Expires today
+        es = Vence hoy
+        fr = Expire aujourd'hui
+    [Coupons.Tomorrow.Expiration.Label]
+        en = Expires tomorrow
+        es = Caduca mañana
+        fr = Expire demain
+    [Coupons.Valid.Season.Label]
+        en = Valid through %s Season
+        es = Válido hasta la temporada %s
+        fr = Valable jusqu'à la saison %s
+    [Coupons.Redeemed.Label]
+        en = Redeemed
+        es = Redimido
+        fr = Racheté
+    [Coupons.Remaining.Label]
+        en = %s of %s Remaining
+        es = %s de %s Restantes
+        fr = %s sur %s Restants
+    [Coupons.Explanation.Banner.Header]
+        en = How to Redeem a Coupon
+        es = ¿empezando a sentir hambre?
+        fr = Comment échanger un coupon
+    [Coupons.Explanation.Banner.Content]
+        en = To use a coupon, scan your pass barcode when you’re checking out.
+        es = Para usar un cupón, escanee el código de barras de su pase cuando esté pagando.
+        fr = Pour utiliser un coupon, scannez le code-barres de votre pass au moment du paiement.
+    [Coupons.Admissions.Label]
+        en = Admissions
+	    es = Admisiones
+	    fr = Admissions
+    [Coupons.Attractions.Label]
+        en = Attractions
+        es = Atracciones
+        fr = Manèges
+    [Coupons.Dining.Label]
+        en = Dining
+	    es = Restaurante
+	    fr = Restaurants
+    [Coupons.Games.Label]
+        en = Games
+	    es = Juegos
+	    fr = Jeux
+    [Coupons.RetailAndSponsor.Label]
+        en = Retail & Sponsor
+	    es = Minorista
+	    fr = Boutiques
+    [Coupons.Other.Label]
+        en = Other
+	    es = Otro
+	    fr = Autre
+    [Coupons.SpecialOffers.Label]
+        en = Special Offers
+        es = Ofertas Especiales
+        fr = Offres Spéciales
+    [Coupons.NoCoupons.Label]
+        en = No coupons found
+        es = Sin cupones
+        fr = Aucun coupon
+    [Coupons.ValidAt.Label]
+        en = Valid at
+        es = Válido a
+        fr = Valide à
+    [Coupons.Validity.Label]
+        en = %s • Valid until %s
+        es = %s • Válido hasta %s
+        fr = %s • Valide jusqu’au %s
+    [Coupons.Validity.Dates.Label]
+        en = %s • Valid on: Weekdays from %s to %s and from %s to %s
+        es = %s • Válido en: Días hábiles del %s hasta %s y del %s hasta %s
+        fr = %s • Valable le: Jours de la semaine de %s à %s et de %s à %s
+    [Coupons.Redeem.Label]
+        en = Redeem Coupon
+        es = Canjear Cupón
+        fr = Utiliser le coupon
+
+[[Restaurants]]
+    [Restaurants.Search.Placeholder]
+        en = Search dining
+        es = Buscar alimentos
+        fr = Rechercher des restaurants
+    [Restaurants.Count.Singular]
+        en = %s Restaurant
+	      es = %s Restaurante
+	      fr = %s Restaurant
+    [Restaurants.Count.Plural]
+        en = %s Restaurants
+        es = %s Restaurante
+        fr = %s Restaurants
+    [Restaurants.ViewMenu.Label]
+        en = View Menu
+	    es = Ver menú
+	    fr = Voir menu
+    [Restaurants.MobileOrdering.Label]
+        en = Mobile Ordering
+	    es = Pedidos en línea
+	    fr = Commande en ligne
+    [Restaurants.DiningPass.Label]
+        en = Dining Pass
+        es = Plan de Alimentos
+        fr = Passeport Resto
+    [Restaurants.Closed.Label]
+        en = Currently Closed
+        es = Actualmente Cerrado
+        fr = Actuellement fermé
+    [Restaurants.Search.Label]
+        en = %s results for "%s"
+	    es = %s resultados para "%s"
+	    fr = %s résultats pour "%s"
+    [Restaurants.EmptyState.Caption]
+        en = No restaurants found for this park
+        es = No hay restaurantes en este parque
+        fr = Aucun restaurant trouvé
+    [Restaurants.OrderWidget.Caption]
+        en = %s  •  %s
+    [Restaurants.Filter.DiningPass]
+        en = Dining Pass
+	    es = Pase de comedor
+	    fr = Passeport Resto
+    [Restaurants.Filter.MobileOrdering]
+        en = Offers Mobile Ordering
+        es = Ofertas de pedidos en línea
+        fr = Commande en ligne dispo
+    [Restaurants.MobileOrdering.Banner.Header]
+        en = MOBILE ORDERING
+        es = PEDIDOS MÓVILES
+        fr = COMMANDE MOBILE
+    [Restaurants.MobileOrdering.Banner.Content]
+        en = All Dining Plans\nAccepted
+        es = Se aceptan todos los\nplanes de comidas
+        fr = Toutes les formules de\nrestauration acceptées
+    [Restaurants.MobileOrdering.Banner.CTA]
+        en = Order Now
+        es = Ordenar ahora
+        fr = Commandez maintenant
+    [MobileOrdering.Banner.Title]
+        en = Mobile Food Ordering
+        es = Pedidos móviles de comida
+        fr = Commande de nourriture mobile
+    [MobileOrdering.Banner.Subtitle]
+        en = Skip the Line and Order Now!
+        es = ¡Evita las colas y haz tu pedido ahora!
+        fr = Évitez les files d'attente et commandez maintenant!
+
+[[RestaurantMenu]]
+    [RestaurantMenu.Content.CalorieCount]
+        en = %s calories
+        fr = %s calories
+    [RestaurantMenu.Content.Price]
+        en = $%s
+    [RestaurantMenu.DiningPlan.Meal]
+        en = Dining Pass: Meal
+	    es = Pase de comedor: comida
+	    fr = Passeport Resto: Repas
+    [RestaurantMenu.DiningPlan.Snack]
+        en = Dining Pass: Snack
+	    es = Pase Comedor: Merienda
+	    fr = Passeport Resto: Collations
+    [RestaurantMenu.Search.QuantityResult]
+        en = %s results for "%s"
+	    es = %s resultados para "%s"
+	    fr = %s résultats pour "%s"
+    [RestaurantMenu.Search.NoResult]
+        en = No results for "%s"
+	    es = Sin resultados para "%s"
+	    fr = Pas de résultats oiyr “%s”
+    [RestaurantMenu.Search.Placeholder]
+        en = Search the menu
+        es = Buscar Menú
+        fr = Rechercher dans le menu
+    [RestaurantMenu.AcceptsDiningPass.Label]
+        en = Accepts Dining Pass
+	    es = Acepta pase de comedor
+	    fr = Accepte Passeport Resto
+    [RestaurantMenu.Action.ViewBag]
+        en = View Cart - %s
+        es = Ver carrito - %s
+        fr = Afficher le panier - %s
+    [RestaurantMenu.Alert.ClearBagTitle]
+        en = Clear Bag
+	    es = Vaciar carrito
+	    fr = Vider votre panier
+    [RestaurantMenu.Alert.ClearBagMessage]
+        en = Navigating back will clear the items in your bag. Do you want to continue?
+	    es = Navegar hacia atrás borrará los artículos en su bolsa. ¿Quieres continuar?
+	    fr = Revenir à l’étape précédente va vider votre panier. Etes-vous sûr?
+    [RestaurantMenu.LocationToast.BeInPark]
+        en = You must be in the park to order food.
+	    es = Debes estar en el parque para pedir comida.
+	    fr = Vous devez être dans le parc pour commander.
+    [RestaurantMenu.LocationToast.ShareLocation]
+        en =  You must be in the park to order food. Please share your location to continue.
+	    es = Debes estar en el parque para pedir comida. Comparte tu ubicación para continuar.
+	    fr = Vous devez être dans le parc pour commander. Partager votre position pour continuer.
+    [RestaurantMenu.LocationToast.ButtonText]
+        en =  share your location
+	    es = comparte tu ubicación
+	    fr = partager votre position
+
+[[MenuDetail]]
+    [MenuDetail.Options.Title]
+        en = Choose Your Options
+	    es = Elija sus opciones
+        fr = Choisissez vos options
+    [MenuDetail.Extras.Title]
+        en = Choose Your Extras
+	    es = Elige tus extras
+	    fr = Choisissez vos extras
+    [MenuDetail.Nutrition.Title]
+        en = Nutrition
+        es = Nutrición
+        fr = Valeur nutritive
+    [MenuDetail.Content.CalorieCount]
+        en = %s calories
+    [MenuDetail.Action.AddToBag]
+        en = Add to cart for %s
+        es = Agregar a carrito por %s
+        fr = Ajouter au panier pour %s
+    [MenuDetail.Action.UpdateBag]
+        en = Update for %s
+	    es = Actualizar para %s
+	    fr = Mettre à jour %s
+    [MenuDetail.Action.Customize]
+        en = Customize Item
+        es = Personalizar Artículo
+        fr = Personnaliser l'article
+    [MenuDetail.Allergens.Caption]
+        en = 2,000 calories a day is used for general nutrition advice, but calorie needs vary. Additional nutrition information available upon request.
+        es = 2,000 calorías al día se usan para el asesoramiento general de nutrición, pero las necesidades calóricas varían. Información nutricional adicional disponible a pedido.
+        fr = 2 000 calories par jour sont généralement conseillées mais les besoins caloriques varient. Informations nutritionnelles supplémentaires disponibles sur demande.
+    [MenuDetail.Content.Required]
+        en = Required
+	    es = Requerido
+	    fr = Requis
+    [MenuDetail.Customize.Header]
+        en = Customize Meal
+	    es = Personalizar comida
+	    fr = Personaliser
+    [MenuDetail.Customize.SectionHeader]
+        en = Includes
+	    es = Incluye
+	    fr = Inclus
+    [MenuDetail.Customize.Comments]
+        en = Additional Comments
+	    es = Comentarios adicionales
+	    fr = Commentaires
+    [MenuDetail.Customize.CommentsPlaceholder]
+        en = Add any other preferences here…
+	    es = Añadir preferencias aquí…
+	    fr = Ajoutez vos préférences ici…
+    [MenuDetail.Customize.ActionText]
+        en = Update
+        es = Actualizar
+        fr = Mettre à jour
+    [MenuDetail.Toast.Updated]
+        en = Item Updated
+        es = Artículo actualizado
+        fr = Article mis à jour
+    [MenuDetail.Allergens.Empty]
+        en = Allergens: None
+        es = Alérgenos: Ninguno
+        fr = Allergènes: Aucun
+    [MenuDetail.Allergens.Content]
+        en = Allergens: %s
+        es = Alérgenos: %s
+        fr = Allergènes: %s
+
+[[Bag]]
+    [Bag.Content.NoIngredient]
+        en = No %s
+	    fr = Pas de %s
+    [Bag.Content.OrderReadyText]
+        en = We'll let you know as soon as your order is ready.
+        es = Te avisaremos en cuanto tu pedido esté listo
+        fr = Nous vous informerons dès que votre commande sera prête
+    [Bag.Content.ItemSubTotal]
+        en = Item total
+        es = Subtotal
+        fr = Total des articles
+    [Bag.Content.Tax]
+        en = Tax
+        es = Impuesto
+        fr = Taxes
+    [Bag.Content.Discount]
+        en = Member Benefits
+	    es = Beneficios para miembros
+	    fr = Avantages Membre
+    [Bag.Content.Surcharge]
+        en = 3% Surcharge
+	    es = 3% La Sobretasa
+	    fr = 3% Frais
+    [Bag.Content.Total]
+        en = Total
+        fr = Total
+    [Bag.Action.SeasonDining]
+        en = Apply Dining Pass
+        es = Aplicar Pase de Alimentos
+        fr = Appliquer sur le Passeport Resto
+    [Bag.Action.Discount]
+        en = Apply Pass Holder Discount
+        es = Aplicar descuento de Socio
+        fr = Appliquer la réduction pour les détenteurs de Passeport
+    [Bag.Action.Review]
+        en = Review Your Order
+        es = Revise su orden
+        fr = Vérifiez votre commande
+    [Bag.Action.Edit]
+        en = Edit
+	    es = Editar
+	    fr = Modifier
+    [Bag.RemoveAlert.Title]
+        en = Remove Item?
+        es = Remover artículo?
+        fr = Retirer l'article?
+    [Bag.RemoveAlert.Action]
+        en = Remove
+	    es = Eliminar
+	    fr = Retirer
+    [Bag.Error.PaymentFailed]
+        en = Unable to process your chosen payment method. Please try again or use an alternative payment method.
+	    es = No se puede procesar el método de pago elegido. Vuelva a intentarlo o utilice un método de pago alternativo.
+	    fr = Impossible de traiter votre mode de paiement choisi. Veuillez réessayer ou utiliser un autre mode de paiement.
+    [Bag.Error.TotalLoadFail]
+        en = Failed to load totals
+	    es = Error al cargar los totales
+	    fr = Erreur de chargement des totaux
+    [Bag.Total.Discount]
+        en = -%s
+    [Bag.Content.DiningPass]
+        en = Dining Pass Credits Used
+	      es = Créditos de Pase de Comedor
+        fr = Crédits du Passeport de Resto utilisés
+
+[[ConfirmFoodOrder]]
+    [ConfirmFoodOrder.Content.Title]
+        en = Review Your Order
+        es = Revise su orden
+        fr = Vérifiez votre commande
+    [ConfirmFoodOrder.Action.Payment]
+        en = Continue to Payment
+        es = Continuar con el pago
+        fr = Continuer vers le paiement
+
+[[FoodOrderResult]]
+    [FoodOrderResult.Error.NoOrder]
+        en = Unable to find order ID: %s
+	    es = No se puede encontrar el ID del pedido: %s
+	    fr = Commande %s introuvable
+    [FoodOrderResult.Error.General]
+        en = We've been unable to process your order. You may have been charged.
+	    es = No hemos podido procesar su pedido. Puede que te hayan cobrado.
+	    fr = Impossible de valider la commande. Vous avez peut-être été facturé.
+    [FoodOrderResult.Action.Contact]
+        en = Contact Us
+	    es = Contacta con nosotros
+	    fr = Contactez nous
+    [FoodOrderResult.Action.BackToBag]
+        en = Back to Bag
+	    es = Volver a Bolsa
+	    fr = Retour au panier
+    [FoodOrderResult.Action.ViewOrder]
+        en = View my Order
+        es = Ver mi orden
+        fr = Afficher ma commande
+    [FoodOrderResult.Action.GetDirections]
+        en = Get Directions
+        es = Cómo llegar
+        fr = Afficher ma commande
+    [FoodOrderResult.Header.Error]
+        en = Order Error
+	    es = Error de orden
+	    fr = Erreur de commande
+    [FoodOrderResult.Header.Confirmed]
+        en = Order Confirmed
+        es = Orden Confirmada
+        fr = Commande confirmée
+    [FoodOrderResult.OrderNumber.Label]
+        en = Your Order Number:
+	    es = Su número de orden:
+	    fr = Numéro de commande:
+
+[[FoodOrderList]]
+    [FoodOrderList.Header.Text]
+        en = My Orders
+	    es = Mis ordenes
+	    fr = Mes commandes
+    [FoodOrderList.Order.Caption]
+        en = %s - %s
+    [FoodOrderList.EmptyState.Title]
+        en = No Orders Yet
+	    es = Aún no hay pedidos
+	    fr = Aucune commande
+    [FoodOrderList.EmptyState.Caption]
+        en = Why not take a look at our delicious menu and place an order today!
+	    es = ¡Por qué no echas un vistazo a nuestro delicioso menú y haces un pedido hoy!
+	    fr = Découvrez notre délicieux menu et commandez aujourd’hui !
+
+[[FoodOrderDetail]]
+    [FoodOrderDetail.Header.Text]
+        en = Order #%s
+	    fr = Commande #%s
+	    es = Orden #%s
+    [FoodOrderDetail.YourOrder.Title]
+        en = Your Order
+	    fr = Votre commande
+	    es = Su pedido
+    [FoodOrderDetail.Action.Directions]
+        en = Get Directions
+        es = Cómo llegar
+        fr = Directions
+    [FoodOrderDetail.Content.Item]
+        en = %sx %s
+
+[[Map]]
+    [Map.YourLocation.Label]
+        en = Your location
+	    fr = Votre position
+	    es = Tu posición
+    [Map.FiltersPill.Label]
+        en = %s Filters
+	    fr = %s Filtres
+	    es = %s Filtros
+	[Map.Restaurant.NoResult]
+	    en = No restaurants found for this id
+        es = No se encontraron restaurantes para esta identificación
+        fr = Aucun restaurant trouvé pour cet identifiant
+
+[[Filters]]
+    [Filters.ShowMe.Label]
+        en = Show Me
+	    es = Muéstrame
+	    fr = Voir
+    [Filters.ApplyButton.Label]
+        en = Apply
+	    fr = Appliquer
+	    es = Aplicar
+
+[[Retail]]
+    [Retail.Shops.Title]
+        en = Retail at %s
+	    es = Minorista %s
+	    fr = Boutiques à %s
+    [Retail.Shop.Label]
+        en = Shop
+	    es = Compras
+	    fr = Magasiner
+    [Retail.Featured.Label]
+        en = Featured Shop
+	    es = Tienda destacada
+	    fr = En vedette
+    [Retail.ViewDetails.Label]
+        en = View Details
+        es = Ver Detalles
+        fr = Voir Détails
+
+[[Rides]]
+    [Rides.Title]
+        en = Rides
+        es = Atracciones
+        fr = Manèges
+    [Rides.WaitTime]
+        en = %s min wait
+        es = %s minutos de espera
+        fr = %s minutes d'attente
+    [Rides.Search.Placeholder]
+        en = Search rides
+        es = Buscar juegos mecánicos
+        fr = Rechercher manèges
+    [Rides.Search.NoResult]
+        en = No results found for "%s"
+	    es = No se encontraron resultados para "%s"
+	    fr = Aucun résultat trouvé pour "%s"
+    [Rides.StatusClosed.Label]
+        en = Closed
+	    es = Cerrado
+	    fr = Fermé
+    [Rides.StatusTemporarilyClosed.Label]
+        en = Temporarily Closed
+	    es = Cerrado temporalmente
+	    fr = Temporairement fermé
+    [Rides.StatusClosedDueToWeather.Label]
+        en = Closed Due to Weather
+	    es = Cerrado debido al clima
+	    fr = Fermé pour raisons météos
+    [Rides.StatusClosedForSeason.Label]
+        en = Closed for Season
+	    es = Cerrado por Temporada
+	    fr = Fermé pour la saison
+    [Rides.StatusComingSoon.Label]
+        en = Coming Soon
+	    es = Muy pronto
+	    fr = À venir
+    [Rides.Sponsor.Label]
+        en = Presented by
+        es = Presentado por
+        fr = Presenté par
+
+[[RideDetails]]
+    [RideDetails.WaitTime]
+        en = Wait time %s mins
+	    es = Tiempo de espera %s minutos
+	    fr = Temps d'attente de %s mins
+    [RideDetails.Stats.ThrillLevel]
+        en = Thrill Level
+	    es = Nivel de intensidad
+	    fr = Niveau d’adrénaline
+    [RideDetails.Stats.MinHeight]
+        en = Min Height
+	    es = Altura mínima
+	    fr = Taille requise
+    [RideDetails.Stats.SpecialFeatures]
+        en = Special Features
+	    es = Características especiales
+	    fr = Spécificités
+    [RideDetails.Stats.TopSpeed]
+        en = Top Speed
+	    es = Velocidad máxima
+	    fr = Vitesse Max
+    [RideDetails.Stats.Elevation]
+        en = Elevation
+	    es = Elevación
+	    fr = Élévation
+    [RideDetails.Stats.Length]
+        en = Length
+	    es = Longitud
+	    fr = Longueur
+    [RideDetails.Stats.Duration]
+        en = Duration
+	    es = Duración
+	    fr = Durée
+    [RideDetails.Stats.Introduced]
+        en = Introduced
+	    es = Servicio iniciado
+	    fr = Mise en service
+    [RideDetails.TheFlashPass.Trademark.Label]
+        en = THE FLASH™ Pass
+        es = Flash™ Pass
+        fr = Passe FLASH™
+    [RideDetails.FlashPassCard.TheFlashPass]
+        en = THE FLASH Pass
+        es = Flash Pass
+        fr = Passe FLASH
+    [RideDetails.FlashPassCard.Caption]
+        en = Bypass the standby line with THE FLASH™ Pass
+	    es = Evite las colas de espera con THE FLASH™ Pass
+	    fr = Contournez la file d’attente avec THE FLASH™ Pass
+    [RideDetails.FlashPassCard.OneShot.CTA]
+        en = Buy A One Shot
+	    es = Comprar un tiro único
+	    fr = Acheter à l’unité
+    [RideDetails.FlashPassCard.Title]
+        en = Want to get on rides faster all day?
+        es = ¿Quieres subirte más rápido a los juegos mecánicos?
+        fr = Vous voulez un accès rapide toute la journée?
+    [RideDetails.FlashPassCard.BuyLabel]
+        en = Get Daily THE FLASH Pass
+        es = Obtén tu Flash Pass
+        fr = Obtenir un Passe FLASH journalier
+
+[[Checkout]]
+    [Checkout.YourBag.Label]
+        en = Your Bag
+	    es = Tu carrito
+	    fr = Votre panier
+    [Checkout.Edit.Label]
+        en = Edit
+	      es = Editar
+        fr = Modifier
+    [Checkout.OrderReady.Caption]
+        en = We'll let you know as soon as your order is ready.
+        es = Te avisaremos en cuanto tu pedido esté listo
+        fr = Nous vous informerons dès que votre commande sera prête
+    [Checkout.ItemTotal.Label]
+        en = Item Total
+        fr = Total des articles
+    [Checkout.Tax.Label]
+        en = Tax
+	      es = Impuesto
+        fr = Taxes
+    [Checkout.Total.Label]
+        en = Total
+        fr = Total
+    [Checkout.ApplyDining.CTA]
+        en = Update Dining Pass
+	      es = Actualizar pase de comedor
+        fr = Mettre à jour le pass restaurant
+    [Checkout.ContinuePayment.CTA]
+        en = Continue to Payment
+        es = Continuar con el pago
+        fr = Continuer vers le paiement
+    [Checkout.MembershipDiscount.Label]
+        en = Pass Holder Discount
+        es = Descuento Socio
+        fr = Rabais détenteur de Passeport
+    [Checkout.Review.CTA]
+        en = Review Your Order
+        es = Revise su orden
+        fr = Vérifiez votre commande
+    [Checkout.MakeChanges.CTA]
+        en = Make Changes
+        es = Hacer cambios
+        fr = Faire des changements
+
+[[SelectDiningPassScreen]]
+    [SelectDiningPassScreen.Title.MealAndSnack]
+        en = %s (%d Meal/%d Snack)
+        es = %s (%d Comida/%d Snack)
+        fr = %s (%d Repas/%d Snack)
+    [SelectDiningPassScreen.Title.MealOnly]
+        en = %s (%d Meal)
+        es = %s (%d Comida)
+        fr = %s (%d Repas)
+    [SelectDiningPassScreen.Title.SnackOnly]
+        en = %s (%d Snack)
+        es = %s (%d Snack)
+        fr = %s (%d Snack)
+    [SelectDiningPassScreen.CreditAvailable]
+        en = 1 %s Credit Available
+        es = 1 %s Crédito disponible
+        fr = 1 %s Credit Disponible
+    [SelectDiningPassScreen.CreditsAvailableAfter]
+        en = (This credit will be available after %d minutes)
+        es = (Este crédito estará disponible después de %d minutos)
+        fr = (Ce crédit sera disponible dans %d minutes)
+    [SelectDiningPassScreen.CreditsAvailableAfterMeal]
+        en = (%d minutes after the above meal is redeemed)
+        es = (%d minutos después de que se canjee la comida anterior)
+        fr = (%d minutes après avoir utilisé le repas ci-dessus)
+    [SelectDiningPassScreen.RemoveCredits.CTA]
+        en = Remove Credits
+        es = Eliminar créditos
+        fr = Supprimer les crédits
+
+[[Events]]
+    [Events.Title]
+        en = Events at %s
+	    es = Eventos en %s
+	    fr = Évènement à %s
+    [Events.EmptyState.Caption]
+        en = No events found for this park
+	    es = No hay eventos para este parque
+	    fr = Aucun événement
+    [Events.ViewEvent]
+        en = View Event
+	    es = Ver evento
+	    fr = Voir
+    [Events.BookASlot]
+        en = Book a Slot
+	    es = Reservar
+	    fr = Réserver
+    [Events.ComingSoon]
+        en = Event coming soon…
+	    es = Muy pronto…
+	    fr = À venir…
+    [Events.GamingHouse]
+        en = Gaming House
+
+[[Shows]]
+    [Shows.Title]
+        en = More Fun at %s
+	    es = Más diversión en %s
+	    fr = Plus de plaisr à %s
+    [Shows.EmptyState.Title]
+        en = Exciting Things Are Coming!
+	    es = Se vienen cosas emocionantes!
+	    fr = Bientôt chez nous!
+    [Shows.EmptyState.Caption]
+        en = Check back soon for fun entertainment and activities!
+	      es = ¡Vuelva pronto para ver actividades y entretenimiento divertidos!
+        fr = Revenez bientôt pour des événements et des activités amusantes!
+    [Shows.ShowSchedule.Label]
+        en = Show Schedule
+	    es = Mostrar horario
+	    fr = Voir calendrier
+    [Shows.ShowSchedule.NoSchedule]
+        en = No Shows Scheduled
+	    es = Sin presentaciones programadas
+	    fr = Aucune programmation
+    [Shows.UpcomingShow.Label]
+        en = Upcoming Show
+	    es = Próximo espectáculo
+	    fr = Prochain show
+    [Shows.ViewDetails]
+        en = View Details
+        es = Ver Detalles
+        fr = Voir Détails
+    [Show.Type.All.Label]
+        en = All
+	    es = Todo
+	    fr = Tous
+    [Show.Type.Entertainment.Label]
+        en = Entertainment
+	    es = Entretenimiento
+	    fr = Divertissement
+    [Show.Type.MeetAndGreet.Label]
+        en = Meet & Greet
+	    es = Reunión de bienvenida
+	    fr = Cérémonie de bienvenue
+    [Show.Type.Shows.Label]
+        en = Shows
+	    es = Espectáculos
+	    fr = Shows
+
+[[ApplyCredit]]
+    [ApplyCredit.MealPlan.Text]
+        en = %s (%s Meal)
+        fr = %s (%s Repas)
+    [ApplyCredit.SnackPlan.Text]
+        en = %s (%s Snack)
+        fr = %s (%s Collation)
+
+[[DiningPass]]
+    [DiningPass.AvailableCredit.Label]
+        en = Available Credit:
+	    es = Crédito disponible:
+	    fr = Crédit disponible:
+    [DiningPass.AvailableMealCredits.Text]
+        en = %s Meal Credits Available
+	    es = %s Créditos de comida disponibles
+	    fr = %s crédits repas disponibles
+    [DiningPass.AvailableSnackCredits.Text]
+        en = %s Snack Credits Available
+	    es = %s Créditos de bocadillos disponibles
+        fr = %s crédits collation disponibles
+    [DiningPass.EligibleItems.Label]
+        en = Eligible Items:
+	    es = Artículos elegibles:
+	    fr = Articles éligibles:
+    [DiningPass.ApplyCredit.CTA]
+        en = Apply Credit
+	    es = Aplicar crédito
+	    fr = Appliquer crédit
+    [DiningPass.RemoveCredit.CTA]
+        en = Remove Credit
+	    es = Eliminar crédito
+	    fr = Retirer crédit
+    [DiningPass.ScanNewPass.CTA]
+        en = Scan New Pass
+	    es = Agregar nuevo pase
+	    fr = Scanner un passeport
+    [DiningPass.PassHolderScanned.Caption]
+        en = Pass holder must be scanned into the park
+	    es = El titular del pase debe ser escaneado en el parque
+	    fr = Passeport doit être scanné à l’entrée
+    [DiningPass.SelectPassHolder.Header]
+        en = Select Passholder(s)
+	    es = Seleccione Pase
+	    fr = Sélectionner un passeport
+    [DiningPass.Label.Meal]
+        en = Meal
+	    es = Comida
+	    fr = Repas
+    [DiningPass.Label.Snack]
+        en = Snack
+	    es = Bocadillo
+	    fr = Collation
+	[DiningPass.ApplyDiningPass.Label]
+	    en = Apply Dining Pass
+	    es = Aplicar pase de comedor
+        fr = Appliquer sur le Passeport Resto
+	[DiningPass.SelectPassholder.Label]
+	    en = Select Passholder to apply dining pass
+	    es = Seleccione Titular del pase para aplicar el pase para cenar
+	    fr = Sélectionnez le titulaire du pass pour appliquer le pass restaurant
+	[DiningPass.Redeemed.Label]
+	    en = \u00A0Redeemed
+	    es = \u00A0Redimido
+	    fr = \u00A0Racheté
+
+[[Notifications]]
+    [Notifications.FoodOrdering.ChannelName]
+        en = Mobile Food Ordering
+        es = Ordena tu comida en la aplicación móvil
+        fr = Commandez votre repas en ligne
+    [Notifications.General.ChannelName]
+        en = General
+        en = General
+        fr = Général
+
+[[Gaming]]
+    [Gaming.SignUp.Title]
+        en = Coca-Cola Gaming House Event
+    [Gaming.Event.Date]
+        en = July 1 - September 4th
+        fr = 1er juillet - 4 septembre
+    [Gaming.Event.Location]
+        en = Gamer House
+    [Gaming.PassSelection.Title]
+        en = Who’s Playing?
+	    es = ¿Quién está jugando?
+        fr = Qui joue?
+    [Gaming.PlayerDetails.Title]
+        en = Your Details
+	    es = Tus detalles
+        fr = Vos détails
+    [Gaming.FormInput.FirstName]
+        en = First Name *
+	    es = Nombre principal*
+        fr = Prénom*
+    [Gaming.FormInput.LastName]
+        en = Last Name *
+	    es = Nombre de familia*
+        fr = Nom de famille*
+    [Gaming.FormInput.Age]
+        en = Age (only 13 or above can sign-up) *
+	    es = Edad (solo pueden inscribirse mayores de 13 años) *
+        fr = Âge (seulement 13 ans ou plus peuvent s'inscrire) *
+    [Gaming.FormInput.EmailAddress]
+        en = Email Address *
+	    es = Dirección de correo electrónico *
+        fr = Adresse Email *
+    [Gaming.FormInput.PhoneNumber]
+        en = Phone Number *
+	    es = Número de teléfono *
+        fr = Numéro de téléphone*
+    [Gaming.FormInput.ParentFirstName]
+        en = Parent's First Name
+	    es = Nombre de los padres
+        fr = Prénom du parent
+    [Gaming.FormInput.ParentLastName]
+        en = Parent's Last Name
+	    es = Apellido de los padres
+        fr = Nom de famille du parent
+    [Gaming.FormInput.ParentEmailAddress]
+        en = Parent's Email Address
+	    es = Correo electrónico de los padres
+        fr = Adresse Email du parent
+    [Gaming.FormInput.ParentPhoneNumber]
+        en = Parent's Phone Number
+	    es = Número de teléfono de los padres
+        fr = Numéro de téléphone du parent
+    [Gaming.GameSelection.Title]
+        en = Select Game
+	    es = Selecciona un juego
+        fr = Choisir le jeu
+    [Gaming.Game.LeagueOfLegends]
+        en = League of Legends
+    [Gaming.Game.Fortnite]
+        en = Fortnite
+    [Gaming.Game.FIFA]
+        en = FIFA 23
+    [Gaming.Station.PC]
+        en = PC
+        fr = Ordinateur
+    [Gaming.Station.Mobile]
+        en = Mobile
+        fr = Téléphone cellulaire
+    [Gaming.Station.Console]
+        en = Console
+    [Gaming.Sweepstakes.Title]
+        en = Ultimate Gaming Giveaway
+	    es = Sorteo definitivo
+    [Gaming.Error.AgeRequirement.Title]
+        en = Age requirement not met.
+	    es = Requisito de edad no cumplido.
+        fr = Condition d'âge non remplie.
+    [Gaming.Error.AgeRequirement.Message]
+        en = Players must be 13+ years of age to participate.
+	    es = Los jugadores deben tener más de 13 años de edad para participar.
+        fr = Les joueurs doivent avoir 13 ans ou plus pour participer.
+	[Gaming.BookSlotHeader.Title]
+        en = Details Confirmed.
+	    es = Detalles confirmados.
+        fr = Détails confirmés.
+	[Gaming.BookSlotHeader.Subtitle]
+        en = Book your slot
+	    es = Reserva tu plaza
+        fr = Réserve ton espace
+	[Gaming.BookSlotHeader.ChooseTime]
+        en = Choose your preferred time:
+	    es = Elige tu horario preferido:
+        fr = Choisissez l'horaire qui vous convient:
+	[Gaming.BookSlot.CTA]
+        en = Book This Slot
+	    es = Reservar
+        fr = Réservez cette espace
+    [Gaming.TimeSlot.Subtitle.Singular]
+        en = %s Slot left
+	    es = %s disponible
+        fr = %s disponible
+    [Gaming.TimeSlot.Subtitle.Plural]
+        en = %s Slots left
+	    es = %s disponible
+        fr = %s disponible
+    [Gaming.TimeSlot.Booking.Header.Error]
+        en = Booking Error
+	    es = Error de reserva
+        fr = Erreur de réservation
+    [Gaming.TimeSlot.Booking.Error.SlotNotAvailable.Title]
+        en = Slot not available anymore.
+	    es = Ya no está disponible.
+        fr = Espace non disponible
+    [Gaming.TimeSlot.Booking.Error.SlotNotAvailable.Message]
+        en = Please select another one.
+	    es = Seleccione otro.
+        fr = Veuillez en choisir un autre.
+    [Gaming.TimeSlot.Booking.Header.Banner]
+        en = Gaming House Booking
+    [Gaming.TimeSlot.Banner.View.Label]
+        en = View
+	    es = Vista
+        fr = Voir
+    [Gaming.Sponsor.Title]
+        en = Presented by
+        fr = Présenter par
+    [Gaming.HeaderCopy.PartOne]
+        en = Calling all Gamers! We've teamed up with Coca-Cola to bring you the ultimate gaming experience. Show off your skills and compete with the best of the best in one of the three titles:
+	    es = ¡Llamando a todos los jugadores! Nos hemos asociado con Coca-Cola para brindarte la mejor experiencia de juego. Demuestra tus habilidades y compite con lo mejor de lo mejor en uno de los tres títulos:
+    [Gaming.HeaderCopy.PartTwo]
+        en = League of Legends\nFortnite\nFIFA 2023
+    [Gaming.HeaderCopy.PartThree]
+        en = You’ll not want to miss your chance to enter our sweepstakes to win some insane prizes!
+	    es = ¡No querrá perder la oportunidad de participar en nuestros sorteos para ganar algunos premios increíbles!
+    [Gaming.Content.ShareLocation]
+        en = You must be in the park to book. Please share your location to continue.
+	    es = Debes estar en el parque para reservar. Comparte tu ubicación para continuar.
+	    fr = Vous devez être dans le parc pour réserver. Partager votre position pour continuer.
+    [Gaming.Content.LocationAwayFromPark]
+        en = You must be in the park to book.
+	    es = Debes estar ubicado en el parque para reservar.
+	    fr = partager votre position.
+    [Gaming.Content.ShareLocationHighlight]
+        en = share your location
+	    es = Comparte tu ubicación
+	    fr = partager votre position
+    [Gaming.Title.SelectPlayer]
+        en = Select Player
+	    es = Selección de jugadores
+    [Gaming.Sweepstakes.Toast]
+        en = Enter our Sweepstakes and book your slot to play a game!
+	    es = ¡Participa en nuestro Sorteo y reserva una hora para jugar un juego!
+    [Gaming.Sweepstakes.Content]
+        en = Enter our sweepstakes and for a chance to win the Grand Prize: a trip for you and up to nine (9) of your family/friends to Six Flags Fiesta Texas in San Antonio, Texas on September 1-4, 2023, or Second Prize: a $5000 Gaming Room Make-Over.
+        es = Ingrese a nuestro sorteo para tener la oportunidad de ganar el Gran Premio: un viaje para usted y hasta nueve (9) de sus familiares/amigos a Six Flags Fiesta Texas en San Antonio, Texas, del 1 al 4 de septiembre de 2023, o Segundo Premio: una remodelación de la sala de juegos de $5000.
+    [Gaming.Sweepstakes.GrandPrizeTitle]
+        en = Grand Prize includes:
+	    es = El Gran Premio incluye:
+    [Gaming.Sweepstakes.GrandPrizeContent]
+        en = Round trip for you and up to nine (9) of your family/friends\n3 nights' accommodations at a hotel\n$2000 spending money for transportation\nTen (10) single day tickets to Six Flags Fiesta Texas\nTen (10) tickets to the e6 Summer Showdown Tournament
+        es = Viaje de ida y vuelta para usted y hasta nueve (9) de sus familiares/amigos\n3 noches de alojamiento en un hotel\n$2000 para gastos de transporte\nDiez (10) boletos de un día para Six Flags Fiesta Texas\nDiez (10) boletos al Torneo de Enfrentamiento de Verano e6
+    [Gaming.Sweepstakes.SecondPrizeTitle]
+        en = Second Prize includes:
+	    es = El segundo premio incluye:
+    [Gaming.Sweepstakes.SecondPrizeContent]
+        en = $5000 Best Buy Digital gift card for a sick Gaming Room Make-Over
+	    es = Tarjeta de regalo Best Buy Digital de $ 5000 para un cambio de imagen enfermo de la sala de juegos
+    [Gaming.Sweepstakes.Terms]
+        en = I agree with the Rules & Terms of the Ultimate Gaming Giveaway.
+	    es = Estoy de acuerdo con las Reglas y Términos del Sorteo Ultimate Gaming.
+    [Gaming.Sweepstakes.TermsClickText]
+        en = Rules & Terms
+	    es = Reglas y términos
+    [Gaming.CTA.EnterSweepstakes]
+        en = I want to win!
+	    es = ¡Quiero ganar!
+    [Gaming.CTA.RegisterComplete]
+        en = Registration Complete
+	    es = Registro completo
+    [Gaming.Sweepstakes.Caption]
+        en = You may enter once per day during the Promotion Period.
+	    es = Puede participar una vez al día durante el Período de la promoción.
+    [GamingConfirmation.Body.ArrivalDetails]
+        en = Please arrive 5 minutes before your time slot to allow us to prepare your Coca Cola gaming station.\n\nSlots are valid for the day of booking only.
+	    es = Llegue 5 minutos antes de su horario para que podamos preparar su estación de juego de Coca Cola.\n\nLos espacios son válidos solo para el día de la reserva.
+    [GamingConfirmation.CTA.ViewTicket]
+        en = View Ticket
+	    es = Ver boleto
+    [GamingConfirmation.CTA.BookMore]
+        en = Book More Slots
+	    es = Reservar Más veces
+    [GamingConfirmation.Header.Caption]
+        en = Coca-Cola Gaming House
+    [GamingConfirmation.Header.Title]
+        en = Slot Confirmed
+	    es = Tiempo confirmado
+    [GamingConfirmation.Header.Info]
+        en = Your ticket is saved in the Passes section
+	    es = Su boleto se guarda en la sección Pases
+    [GamingConfirmation.TimeSlot.Title]
+        en = Your Time Slot
+	    es = Tu reservación
+    [GamingConfirmation.GameName.Title]
+        en = Your game
+	    es = Tu juego
+    [GamingConfirmation.Location.Title]
+        en = Location
+	    es = Ubicación
+    [Gaming.Content.EmptyTimeSlots]
+        en = No timeslots remaining today.
+	    es = Hoy no quedan reservas.
+    [Gaming.Error.SelectGame]
+        en = Please select a game
+	    es = Selecciona un juego
+    [Gaming.Error.InputMissing]
+        en = Required field is missing
+	    es = Falta el campo obligatorio
+    [Gaming.Continue.Error]
+        en = Please resolve the errors above
+	    es = Resuelva los errores anteriores
+    [Gaming.TicketDetails.Title]
+        en = About Your Slot
+	    es = Información sobre su reserva
+    [Gaming.TicketDetails.TimeSlot]
+        en = Your Time Slot
+	    es = Tu reservación
+    [Gaming.TicketDetails.Game]
+        en = Your Game
+	    es = Tu juego
+    [Gaming.TicketDetails.Location]
+        en = Location
+	    es = Ubicación
+    [Gaming.TicketDetails.Instruction]
+        en = Please arrive 5 minutes before your time slot to allow us to prepare your Coca Cola gaming station. Once there show the ticket to someone. \n\nSlots are valid for the day of booking only.
+	    es = Llegue 5 minutos antes de su horario para que podamos preparar su estación de juego de Coca Cola. Una vez allí muestra el billete a alguien. \n\nLos espacios son válidos solo para el día de la reserva.
+    [Gaming.TicketDetails.CancelSlot]
+        en = Cancel Slot
+	    es = Cancelar la reserva
+    [Gaming.CancelSlot.Message]
+        en = Do you want to cancel this slot?
+	    es = ¿Quieres cancelar esta reserva?
+    [Gaming.CancelSlot.Confirm]
+        en = Confirm Cancellation
+	    es = Confirmar cancelación
+    [Gaming.CancelSlot.KeepSlot]
+        en = Keep slot
+	    es = Mantener reserva
+    [Gaming.Error.Register]
+        en = Failed to register. Please note that you can only enter once per day.
+        es = Fallo el registro. Tenga en cuenta que solo puede ingresar una vez al día.

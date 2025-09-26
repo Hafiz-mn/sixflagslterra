@@ -1,0 +1,12 @@
+CREATE TABLE VNTokenDbModel(
+    token TEXT NOT NULL
+);
+
+getToken:
+SELECT * FROM VNTokenDbModel LIMIT 1;
+
+insertToken:
+INSERT INTO VNTokenDbModel(token) VALUES (?);
+
+removeAllTokens:
+DELETE FROM VNTokenDbModel;

@@ -1,0 +1,30 @@
+DROP TABLE IF EXISTS ParkDbModel;
+
+CREATE TABLE ParkDbModel (
+    id INTEGER PRIMARY KEY NOT NULL,
+    name TEXT NOT NULL,
+    abbreviation TEXT NOT NULL,
+    city TEXT NOT NULL,
+    state TEXT NOT NULL,
+    thumbnailUrl TEXT NOT NULL,
+    parkImageUrl TEXT NOT NULL,
+    latitude REAL NOT NULL,
+    longitude REAL NOT NULL,
+    isWaterPark INTEGER AS Boolean NOT NULL,
+    concept3dMapId TEXT,
+    mapImageUrl TEXT,
+    pdfMapUrl TEXT,
+    parkingUrl TEXT NOT NULL,
+    storeUrl TEXT NOT NULL,
+    flashPassUrl TEXT,
+    diningUrl TEXT NOT NULL,
+    accessibilityGuideUrl TEXT,
+    healthSafetyUrl TEXT,
+    guestSafetyUrl TEXT,
+    parkPoliciesUrl TEXT,
+    accessibilityFaqUrl TEXT,
+    hours TEXT AS List<ParkHoursDbModel>,
+    groupPassPurchaseUrl TEXT NOT NULL,
+    bookFlashPassUrl TEXT,
+    chatUrl TEXT NOT NULL
+);

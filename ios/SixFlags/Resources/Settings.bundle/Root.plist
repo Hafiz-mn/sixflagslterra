@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>StringsTable</key>
+	<string>Root</string>
+	<key>PreferenceSpecifiers</key>
+	<array>
+		<dict>
+			<key>FooterText</key>
+			<string>Allows testers to mock location by selecting a Home Park, and choose between API environments</string>
+			<key>Type</key>
+			<string>PSGroupSpecifier</string>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSToggleSwitchSpecifier</string>
+			<key>DefaultValue</key>
+			<false/>
+			<key>Title</key>
+			<string>Enable Configurations Override</string>
+			<key>Key</key>
+			<string>SixFlags:OverrideConfiguration</string>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSMultiValueSpecifier</string>
+			<key>Key</key>
+			<string>SixFlags:Environment</string>
+			<key>DefaultValue</key>
+			<string>QA</string>
+			<key>Title</key>
+			<string>Environment</string>
+			<key>Titles</key>
+			<array>
+				<string>QA</string>
+				<string>Production</string>
+			</array>
+			<key>Values</key>
+			<array>
+				<string>QA</string>
+				<string>PROD</string>
+			</array>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSMultiValueSpecifier</string>
+			<key>Key</key>
+			<string>SixFlags:OverridePark</string>
+			<key>DefaultValue</key>
+			<integer>0</integer>
+			<key>Title</key>
+			<string>Home Park</string>
+			<key>Titles</key>
+			<array>
+				<string>Away From Park</string>
+				<string>Over Texas</string>
+				<string>Over Georgia</string>
+				<string>St. Louis</string>
+				<string>Great Adventure</string>
+				<string>Magic Mountain</string>
+				<string>Great America</string>
+				<string>Fiesta Texas</string>
+				<string>Hurricane Harbor, Arlington</string>
+				<string>Hurricane Harbor, Los Angeles</string>
+				<string>Hurricane Harbor, Chicago</string>
+				<string>America</string>
+				<string>Discovery Kingdom</string>
+				<string>New England</string>
+				<string>Hurricane Harbor, Jackson</string>
+				<string>The Great Escape</string>
+				<string>White Water, Atlanta</string>
+				<string>Mexico</string>
+				<string>La Ronde, Montreal</string>
+				<string>Hurricane Harbor, Oaxtepec</string>
+				<string>Hurricane Harbor, Concord</string>
+				<string>Frontier City</string>
+				<string>Hurricane Harbor, Oklahoma City</string>
+				<string>Darien Lake</string>
+				<string>Hurricane Harbor, Phoenix</string>
+				<string>Hurricane Harbor, SplashTown</string>
+				<string>Hurricane Harbor, Rockford</string>
+			</array>
+			<key>Values</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>5</integer>
+				<integer>6</integer>
+				<integer>7</integer>
+				<integer>8</integer>
+				<integer>10</integer>
+				<integer>11</integer>
+				<integer>13</integer>
+				<integer>14</integer>
+				<integer>17</integer>
+				<integer>20</integer>
+				<integer>23</integer>
+				<integer>24</integer>
+				<integer>25</integer>
+				<integer>28</integer>
+				<integer>29</integer>
+				<integer>32</integer>
+				<integer>42</integer>
+				<integer>43</integer>
+				<integer>44</integer>
+				<integer>45</integer>
+				<integer>46</integer>
+				<integer>47</integer>
+				<integer>48</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>Title</key>
+			<string>App Version Info</string>
+			<key>Type</key>
+			<string>PSGroupSpecifier</string>
+		</dict>
+		<dict>
+			<key>DefaultValue</key>
+			<string></string>
+			<key>Key</key>
+			<string>version</string>
+			<key>Title</key>
+			<string>Version Number</string>
+			<key>Type</key>
+			<string>PSTitleValueSpecifier</string>
+		</dict>
+		<dict>
+			<key>DefaultValue</key>
+			<string></string>
+			<key>Key</key>
+			<string>build</string>
+			<key>Title</key>
+			<string>Build Number</string>
+			<key>Type</key>
+			<string>PSTitleValueSpecifier</string>
+		</dict>
+		<dict>
+			<key>DefaultValue</key>
+			<string></string>
+			<key>Key</key>
+			<string>build_date</string>
+			<key>Title</key>
+			<string>Build Date</string>
+			<key>Titles</key>
+			<array>
+				<string></string>
+			</array>
+			<key>Type</key>
+			<string>PSTitleValueSpecifier</string>
+		</dict>
+	</array>
+</dict>
+</plist>

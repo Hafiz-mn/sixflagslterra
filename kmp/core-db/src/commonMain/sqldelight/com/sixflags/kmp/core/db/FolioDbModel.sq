@@ -1,0 +1,45 @@
+import kotlin.Boolean;
+import kotlin.Int;
+import kotlin.collections.List;
+
+CREATE TABLE FolioDbModel (
+    id TEXT NOT NULL PRIMARY KEY,
+    passTitle TEXT NOT NULL,
+    homeParkId INTEGER AS Int NOT NULL,
+    firstName TEXT NOT NULL,
+    lastName TEXT NOT NULL,
+    mediaNumber TEXT NOT NULL,
+    passType TEXT NOT NULL,
+    passLevel TEXT NOT NULL,
+    parkIds TEXT AS List<Int> NOT NULL,
+    hasLoyalty INTEGER AS Boolean NOT NULL,
+    colorCode TEXT NOT NULL,
+    rawPassLevel TEXT NOT NULL,
+    hasParkingCoupon INTEGER AS Boolean NOT NULL,
+    isActive INTEGER AS Boolean,
+    redemptionDate TEXT,
+    passTypeId INTEGER,
+    isAllParkPassport INTEGER AS Boolean
+);
+
+getAllFolios:
+SELECT * FROM FolioDbModel;
+
+getFolioById:
+SELECT * FROM FolioDbModel WHERE id = ? LIMIT 1;
+
+insertFolio:
+INSERT OR REPLACE INTO FolioDbModel(id, passTitle, homeParkId, firstName, lastName, mediaNumber, passType, passLevel, parkIds, hasLoyalty, colorCode, rawPassLevel, hasParkingCoupon, isActive, redemptionDate, passTypeId, isAllParkPassport)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+removeFolio:
+DELETE FROM FolioDbModel WHERE id = ?;
+
+removeAllFolios:
+DELETE FROM FolioDbModel;
+
+updateFolioMedia:
+UPDATE FolioDbModel SET mediaNumber = ? WHERE id = ?;
+
+updateFolioActivation:
+UPDATE FolioDbModel SET isActive = ? WHERE id = ?;

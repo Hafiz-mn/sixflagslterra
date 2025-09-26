@@ -1,0 +1,30 @@
+import kotlin.Int;
+
+CREATE TABLE GamingReservationDbModel (
+    id INTEGER NOT NULL PRIMARY KEY,
+    firstName TEXT NOT NULL,
+    lastName TEXT NOT NULL,
+    email TEXT NOT NULL,
+    phone TEXT NOT NULL,
+    age INTEGER AS Int NOT NULL,
+    startTime TEXT NOT NULL,
+    endTime TEXT NOT NULL,
+    stationType INTEGER AS Int NOT NULL,
+    location TEXT
+);
+
+getAllReservations:
+SELECT * FROM GamingReservationDbModel;
+
+getReservationById:
+SELECT * FROM GamingReservationDbModel WHERE id = ? LIMIT 1;
+
+insertReservation:
+INSERT OR REPLACE INTO GamingReservationDbModel(id, firstName, lastName, email, phone, age, startTime, endTime, stationType, location)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+removeReservation:
+DELETE FROM GamingReservationDbModel WHERE id = ?;
+
+removeAllReservations:
+DELETE FROM GamingReservationDbModel;

@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "blankBadge.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

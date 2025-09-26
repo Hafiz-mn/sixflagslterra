@@ -1,0 +1,221 @@
+# Common Actions that need to be done for both platforms
+opt_out_usage
+
+# Common deploy Actions that need to be done for both platforms
+before_all do |lane|
+  ENV["FASTLANE_XCODE_LIST_TIMEOUT"] = "120"
+  ENV["FASTLANE_XCODEBUILD_SETTINGS_TIMEOUT"] = "120"
+  ENV["FASTLANE_XCODEBUILD_SETTINGS_RETRIES"] = "10"
+  ENV["SUPPLY_UPLOAD_MAX_RETRIES"] = "5"
+  deploy_lanes = [:all_mobile_app_center]
+  if deploy_lanes.include?(lane)
+    unless is_build_necessary
+      UI.important "Skipping build"
+      next
+    end
+  end
+end
+
+# Once builds are successful, tag and create GH release
+after_all do |lane|
+  unless is_build_necessary
+    UI.important "Skipping build"
+    next
+  end
+  deploy_lanes = [:deploy_to_app_center, :deploy_to_store]
+  if deploy_lanes.include?(lane)
+    tag
+    create_github_release
+  end
+end
+
+platform :both do
+  lane :pr_check do
+      self.runner.current_platform = :ios
+      Actions.lane_context[Actions::SharedValues::PLATFORM_NAME] = "ios"
+      pr_check
+      self.runner.current_platform = :android
+      Actions.lane_context[Actions::SharedValues::PLATFORM_NAME] = "android"
+      pr_check
+  end
+
+  # Deliver both platforms (iOS and Android) to AppCenter
+  lane :deploy_to_app_center do |options|
+      generate_changelog
+      self.runner.current_platform = :ios
+      Actions.lane_context[Actions::SharedValues::PLATFORM_NAME] = "ios"
+      app_center
+      self.runner.current_platform = :android
+      Actions.lane_context[Actions::SharedValues::PLATFORM_NAME] = "android"
+      app_center
+  end
+
+  # Deliver both platforms (iOS and Android) to their respective stores
+  lane :deploy_to_store do |options|
+      generate_changelog
+      self.runner.current_platform = :ios
+      Actions.lane_context[Actions::SharedValues::PLATFORM_NAME] = "ios"
+      app_store
+      self.runner.current_platform = :android
+      Actions.lane_context[Actions::SharedValues::PLATFORM_NAME] = "android"
+      play_store
+  end
+end
+
+platform :android do
+  lane :pr_check do
+    gradle(tasks:[":kmp:build-tools:run", "generateLocalizations", "generateBuildKonfig", "spotlessCheck", "detekt", "testDebugUnitTestCoverage"])
+  end
+
+  lane :deploy_to_app_center do
+    app_center
+  end
+
+  private_lane :app_center do
+    pre_build
+    build
+    upload_to_app_center(
+      app_name: ENV['AC_APP_NAME_ANDROID'],
+      mapping: Actions.lane_context[SharedValues::GRADLE_MAPPING_TXT_OUTPUT_PATH],
+      groups: ENV['AC_DISTRIBUTION_GROUPS'],
+      api_token: ENV['AC_API_TOKEN_ANDROID']
+    )
+  end
+
+  lane :deploy_to_store do
+    play_store
+  end
+
+  private_lane :play_store do
+      pre_build
+      build
+      upload_to_play_store(
+        package_name: 'com.sixflags.android',
+        track: ENV['PLAY_STORE_TRACK'],
+        aab: Actions.lane_context[SharedValues::GRADLE_AAB_OUTPUT_PATH],
+        json_key_data: ENV['PLAY_STORE_CONFIG_JSON'],
+      )
+  end
+
+  private_lane :pre_build do
+    sh("echo $RELEASE_ENCODED_KEYSTORE | base64 --decode > $(echo $PWD)/../android/signing/release.keystore")
+    sh("git config --global user.email \"tinman@fueled.com\"")
+    sh("git config --global user.name \"tinman\"")
+    if ENV["VERSION_NAME"] == nil
+      define_versions_android(
+        bump_type: ENV['VERSION_BUMP_TYPE'],
+        disable_version_limit: true,
+      )
+    else
+      Actions.lane_context[SharedValues::SHORT_VERSION_STRING] = ENV["VERSION_NAME"]
+      Actions.lane_context[SharedValues::FUELED_BUILD_NUMBER] = ENV["VERSION_CODE"]
+    end
+    set_app_versions_android
+  end
+
+  private_lane :build do |options|
+    task = ENV['BUILD_FORMAT'] == "apk" ? ":assemble" : ":bundle"
+    task = ":android:app" + task
+    gradle(
+      task: task ,
+      build_type: ENV['BUILD_CONFIGURATION']
+    )
+  end
+end
+
+platform :ios do
+  keychain_name = "SixFlags"
+  keychain_password = "passw0rd"
+  #xcodes
+
+  lane :pr_check do
+    gradle(tasks:["generateDummyFramework"])
+    cocoapods(clean_install:true, podfile: "./ios/Podfile")
+    generate_secrets_ios
+    run_tests(
+      workspace: ENV['WORKSPACE'],
+      scheme: ENV['SCHEME'],
+      configuration: 'Snapshot'
+    )
+  end
+
+  lane :deploy_to_app_center do
+    app_center
+  end
+
+  private_lane :app_center do
+    pre_build
+    build
+    upload_to_app_center(
+      owner_name: ENV['AC_OWNER_NAME'],
+      app_name: ENV['AC_APP_NAME_IOS'],
+      groups: ENV['AC_DISTRIBUTION_GROUPS'],
+      api_token: ENV['AC_API_TOKEN_IOS'],
+      dsym: Actions.lane_context[SharedValues::DSYM_OUTPUT_PATH]
+    )
+    post_build
+  end
+
+  lane :deploy_to_store do
+    app_store
+  end
+
+  private_lane :app_store do
+    pre_build
+    build
+    upload_to_app_store
+    post_build
+  end
+
+  private_lane :pre_build do
+    gradle(tasks:["generateDummyFramework"])
+    cocoapods(clean_install:true, podfile: "./ios/Podfile")
+    create_keychain(
+      name: keychain_name,
+      default_keychain: true,
+      password: keychain_password,
+      unlock: true,
+      timeout: 0
+    )
+    install_wwdr_certificate(
+      keychain_name: keychain_name,
+      keychain_password: keychain_password
+    )
+    import_base64_certificates(
+      keychain_name: keychain_name,
+      keychain_password: keychain_password
+    )
+    install_profiles
+    generate_changelog
+    generate_secrets_ios
+    define_versions_ios(
+        disable_version_limit: true,
+    )
+    set_app_versions_xcodeproj_ios
+  end
+
+  private_lane :post_build do
+    delete_keychain(
+      name: keychain_name
+    )
+  end
+
+  private_lane :build do
+    sh("cd .. && ios/Tools/run_sourcery.sh")
+    build_ios_app(
+      workspace: ENV['WORKSPACE'],
+      configuration: ENV['BUILD_CONFIGURATION'],
+      scheme: ENV['SCHEME'],
+      silent: true,
+      clean: true,
+      export_method: ENV['EXPORT_METHOD'],
+      xcargs: "-allowProvisioningUpdates",
+      export_options: {
+        provisioningProfiles: {
+          "com.sixflags.ios-dev" => "SixFlags In House Profile",
+          "com.sixflags.ios" => "SixFlags AppStore Profile"
+        }
+      }
+    )
+  end
+end

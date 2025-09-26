@@ -1,0 +1,11 @@
+/* 
+  InfoPlist.strings
+  SixFlags
+
+  Created by Ada Jiang on 2/14/23.
+  Copyright © 2023 Fueled. All rights reserved.
+*/
+
+NSLocationWhenInUseUsageDescription = "We need access to your location to help you navigate through the park and to personalize your experience.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "We need access to your location to help you navigate through the park and to personalize your experience.";
+NSCameraUsageDescription = "We need access to your camera to scan code";

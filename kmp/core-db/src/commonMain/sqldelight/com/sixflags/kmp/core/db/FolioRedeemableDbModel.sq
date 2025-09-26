@@ -1,0 +1,26 @@
+import com.soywiz.klock.DateTimeRange;
+import kotlin.Boolean;
+import kotlin.Int;
+
+CREATE TABLE FolioRedeemableDbModel(
+    id TEXT NOT NULL PRIMARY KEY,
+    folioId TEXT NOT NULL,
+    validRange TEXT AS DateTimeRange NOT NULL,
+    type TEXT NOT NULL,
+    name TEXT NOT NULL,
+    licensePlate TEXT,
+    licensePlate2 TEXT,
+    hasSpeedy INTEGER AS Boolean,
+    passTypeId INTEGER,
+    isAllParkPassport INTEGER AS Boolean
+);
+
+getRedeemablesForFolio:
+SELECT * FROM FolioRedeemableDbModel WHERE folioId = ?;
+
+insertUpdateRedeemables:
+INSERT OR REPLACE INTO FolioRedeemableDbModel(id, folioId, validRange, type, name, licensePlate, licensePlate2, hasSpeedy, passTypeId, isAllParkPassport)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+removeRedeemablesForFolio:
+DELETE FROM FolioRedeemableDbModel WHERE folioId = ?;

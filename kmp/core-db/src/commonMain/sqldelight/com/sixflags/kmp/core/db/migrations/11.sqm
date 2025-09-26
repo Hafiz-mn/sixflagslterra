@@ -1,0 +1,3 @@
+import com.sixflags.kmp.core.db.dao.model.PromotionBannerDbModel;
+
+ALTER TABLE ParkDbModel ADD COLUMN promotionBanner TEXT AS PromotionBannerDbModel;

@@ -1,0 +1,2926 @@
+{
+	"info": {
+		"_postman_id": "4aa9e202-5c61-417b-ba9c-129c5581cbb4",
+		"name": "Six Flags API",
+		"description": "The Mobile API collection of related requests.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "25377392"
+	},
+	"item": [
+		{
+			"name": "Apple Wallet",
+			"item": [
+				{
+					"name": "appleWallet/getSeasonPass",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"",
+									"var response = responseCode.code;",
+									"var data = JSON.parse(responseBody);",
+									"var env = environment[\"environment\"];",
+									"postman.setEnvironmentVariable(\"folioId\", data.folioId);",
+									"",
+									"",
+									"if(env === \"Production\"){",
+									"    if (response === 200) {",
+									"        tests[\"Status code is 200\"] = responseCode.code === 200;",
+									"        tests[\"Have Folio\"] = data.folioId && data.folioId.length > 0;",
+									"    }",
+									"    ",
+									"    else {",
+									"        tests[\"Status code is \" + response] = response !== 200;",
+									"        tests[data.message] = data.message !== null;",
+									"    }",
+									"}",
+									"else",
+									"{",
+									"        ",
+									"        tests[\"Status code is \" + response] = response;",
+									"        tests[data.message] = data.message !== null;",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"var baseMediaNumber = environment.mediaNumber;",
+									"",
+									"if (!baseMediaNumber || 0 === baseMediaNumber.length) {postman.setEnvironmentVariable(\"mediaNumber\", \"01010000161580090895\");",
+									"}",
+									"",
+									"var lastName = environment.lastName;",
+									"if (!lastName || 0 === lastName.length) {",
+									"    postman.setEnvironmentVariable(\"lastName\", \"Test\");",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \r\n}"
+						},
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/appleWallet/getSeasonPass/{{folioId}}/{{mediaNumber}}",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"appleWallet",
+								"getSeasonPass",
+								"{{folioId}}",
+								"{{mediaNumber}}"
+							]
+						},
+						"description": "Version 5 of the call that retrieves the folio for a given media number"
+					},
+					"response": []
+				},
+				{
+					"name": "appleWallet/getDailyPass",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/appleWallet/getDailyPass/{{folioId}}/{{parkId}}",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"appleWallet",
+								"getDailyPass",
+								"{{folioId}}",
+								"{{parkId}}"
+							]
+						},
+						"description": "Version 5 of the call that retrieves the folio for a given media number"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "AndroidTokenRequest",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"tests[\"Status code is 200\"] = responseCode.code === 200;",
+									"",
+									"var data = JSON.parse(responseBody);",
+									"postman.setEnvironmentVariable(\"mobileAppToken\", data.access_token);",
+									"",
+									"",
+									"var data = JSON.parse(responseBody);",
+									"tests[\"Access Token Exists\"] = data.access_token && data.access_token.length > 0;",
+									"tests[\"Token Type is Bearer\"] = data.token_type === \"Bearer\";"
+								]
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var clientId = environment.androidClientId;",
+									"var clientSecret = environment.androidClientSecret;",
+									"var unencodedAuthorization = clientId.concat(\":\",clientSecret);",
+									"postman.setEnvironmentVariable(\"authorization\", btoa(unencodedAuthorization));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Basic {{authorization}}"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "grant_type",
+									"value": "client_credentials",
+									"type": "text"
+								},
+								{
+									"key": "scope",
+									"value": "mobileApp",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{IdentityServerUri}}/identity/connect/token",
+							"host": [
+								"{{IdentityServerUri}}"
+							],
+							"path": [
+								"identity",
+								"connect",
+								"token"
+							]
+						},
+						"description": "This request gets a token using android specific client id and secret, and sets the mobileAppToken to the retrieved token."
+					},
+					"response": []
+				},
+				{
+					"name": "iOSTokenRequest",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"tests[\"Status code is 200\"] = responseCode.code === 200;",
+									"",
+									"var data = JSON.parse(responseBody);",
+									"postman.setEnvironmentVariable(\"mobileAppToken\", data.access_token);",
+									"",
+									"",
+									"var data = JSON.parse(responseBody);",
+									"tests[\"Access Token Exists\"] = data.access_token && data.access_token.length > 0;",
+									"tests[\"Token Type is Bearer\"] = data.token_type === \"Bearer\";"
+								]
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var clientId = environment.iOSClientId;",
+									"var clientSecret = environment.iOSClientSecret;",
+									"var unencodedAuthorization = clientId.concat(\":\",clientSecret);",
+									"postman.setEnvironmentVariable(\"authorization\", btoa(unencodedAuthorization));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Basic {{authorization}}"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "grant_type",
+									"value": "client_credentials",
+									"type": "text"
+								},
+								{
+									"key": "scope",
+									"value": "mobileApp",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{IdentityServerUri}}/identity/connect/token",
+							"host": [
+								"{{IdentityServerUri}}"
+							],
+							"path": [
+								"identity",
+								"connect",
+								"token"
+							]
+						},
+						"description": "This request gets a token using iOS specific client id and secret, and sets the mobileAppToken to the retrieved token."
+					},
+					"response": []
+				}
+			],
+			"description": "Identity services requests related to mobile token server."
+		},
+		{
+			"name": "Concept 3D",
+			"item": [
+				{
+					"name": "Categories",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{concept3dApi}}/categories?map={{concept3dMapId}}&key={{concept3dApiKey}}",
+							"host": [
+								"{{concept3dApi}}"
+							],
+							"path": [
+								"categories"
+							],
+							"query": [
+								{
+									"key": "map",
+									"value": "{{concept3dMapId}}"
+								},
+								{
+									"key": "key",
+									"value": "{{concept3dApiKey}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Category childIds (gets category ids as parent to child map)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{concept3dApi}}/categories?map={{concept3dMapId}}&key={{concept3dApiKey}}&childIds",
+							"host": [
+								"{{concept3dApi}}"
+							],
+							"path": [
+								"categories"
+							],
+							"query": [
+								{
+									"key": "map",
+									"value": "{{concept3dMapId}}"
+								},
+								{
+									"key": "key",
+									"value": "{{concept3dApiKey}}"
+								},
+								{
+									"key": "childIds",
+									"value": null
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Locations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{concept3dApi}}/locations?map={{concept3dMapId}}&key={{concept3dApiKey}}",
+							"host": [
+								"{{concept3dApi}}"
+							],
+							"path": [
+								"locations"
+							],
+							"query": [
+								{
+									"key": "map",
+									"value": "{{concept3dMapId}}"
+								},
+								{
+									"key": "key",
+									"value": "{{concept3dApiKey}}"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Coupon",
+			"item": [
+				{
+					"name": "coupon/{{couponId}}",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var response = responseCode.code;",
+									"var data = JSON.parse(responseBody);",
+									"",
+									"if (response === 200) {",
+									"    tests[\"Status code is 200\"] = response === 200;",
+									"}",
+									"",
+									"else {",
+									"    tests[\"Status code is \" + response] = response !== 200;",
+									"    tests[data.message] = data.message !== null;",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/coupon/{{couponCode}}",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"coupon",
+								"{{couponCode}}"
+							]
+						},
+						"description": ".net Core Version 1 of the api for retrieving coupon details"
+					},
+					"response": []
+				}
+			],
+			"description": "Mobile API Requests related to coupons."
+		},
+		{
+			"name": "ECommerce",
+			"item": [
+				{
+					"name": "ecom/orderLookup/{{orderId}}",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA"
+							}
+						],
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/ecom/orderLookup/{{orderId}}",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"ecom",
+								"orderLookup",
+								"{{orderId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ecom/orderLookup",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var response = responseCode.code;",
+									"var data = JSON.parse(responseBody);",
+									"",
+									"if(response === 200){",
+									"    tests[\"Staus is 200\"] = response === 200;",
+									"    tests[\"Has more than one order\"] = data.orders.length === 1;",
+									"}",
+									"else{",
+									"    tests[\"Status code is \" + response] = response !== 200;",
+									"    tests[data.message] = data.message !== null;",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"ciaran@fueled.com\",\r\n  \"phone\": \"2021001000\"\r\n}"
+						},
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/ecom/orderLookup",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"ecom",
+								"orderLookup"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Entertainment",
+			"item": [
+				{
+					"name": "entertainment/{{showId}}",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var response = responseCode.code;\r",
+									"var data = JSON.parse(responseBody);\r",
+									"\r",
+									"if (response === 200) {\r",
+									"    tests[\"Status code is 200\"] = response === 200;\r",
+									"}\r",
+									"\r",
+									"else {\r",
+									"    tests[\"Status code is \" + response] = response !== 200;\r",
+									"    tests[data.message] = data.message !== null;\r",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA"
+							}
+						],
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/entertainment/{{showId}}",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"entertainment",
+								"{{showId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Event",
+			"item": [
+				{
+					"name": "v1/event/eventId",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/event/{{eventId}}",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"event",
+								"{{eventId}}"
+							]
+						},
+						"description": ".net core version of the API for listing details of an event by id"
+					},
+					"response": []
+				}
+			],
+			"description": "Mobile API requests related to Events."
+		},
+		{
+			"name": "Folio",
+			"item": [
+				{
+					"name": "Folio",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"",
+									"var response = responseCode.code;",
+									"var data = JSON.parse(responseBody);",
+									"var env = environment[\"environment\"];",
+									"postman.setEnvironmentVariable(\"folioId\", data.folioId);",
+									"",
+									"",
+									"if(env === \"Production\"){",
+									"    if (response === 200) {",
+									"        tests[\"Status code is 200\"] = responseCode.code === 200;",
+									"        tests[\"Have Folio\"] = data.folioId && data.folioId.length > 0;",
+									"    }",
+									"    ",
+									"    else {",
+									"        tests[\"Status code is \" + response] = response !== 200;",
+									"        tests[data.message] = data.message !== null;",
+									"    }",
+									"}",
+									"else",
+									"{",
+									"        ",
+									"        tests[\"Status code is \" + response] = response;",
+									"        tests[data.message] = data.message !== null;",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"var baseMediaNumber = environment.mediaNumber;",
+									"",
+									"if (!baseMediaNumber || 0 === baseMediaNumber.length) {postman.setEnvironmentVariable(\"mediaNumber\", \"01010000161580090895\");",
+									"}",
+									"",
+									"var lastName = environment.lastName;",
+									"if (!lastName || 0 === lastName.length) {",
+									"    postman.setEnvironmentVariable(\"lastName\", \"Test\");",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"mediaNumber\" : \"01010000181070036484\",\n  \"lastName\" : \"reali\"\n}"
+						},
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/folio",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"folio"
+							]
+						},
+						"description": "Version 5 of the call that retrieves the folio for a given media number"
+					},
+					"response": []
+				},
+				{
+					"name": "Folio/{{folioId}}",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var response = responseCode.code;",
+									"var data = JSON.parse(responseBody);",
+									"var env = environment[\"environment\"];",
+									"postman.setEnvironmentVariable(\"folioId\", data.folioId);",
+									"",
+									"",
+									"if(env === \"Production\"){",
+									"    if (response === 200) {",
+									"        tests[\"Status code is 200\"] = response === 200;",
+									"        tests[\"Have Folio\"] = data.folioId && data.folioId.length > 0;",
+									"    }",
+									"    ",
+									"    else {",
+									"        tests[\"Status code is \" + response] = response !== 200;",
+									"        tests[data.message] = data.message !== null;",
+									"    }",
+									"}",
+									"else",
+									"{",
+									"        tests[\"Status code is \" + response] = response;",
+									"        tests[data.message] = data.message !== null;",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/folio/{{folioId}}",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"folio",
+								"{{folioId}}"
+							]
+						},
+						"description": "Version 5 of the call that retrieves the folio for a given folio Id"
+					},
+					"response": []
+				},
+				{
+					"name": "Folio/{{folioId}}/Coupon",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var response = responseCode.code;",
+									"var env = environment[\"environment\"];",
+									"var data = JSON.parse(responseBody);",
+									"",
+									"if (env !== \"Production\")",
+									"{",
+									"    tests[\"Status code is\" + response] = responseCode.code !== 404;",
+									"    tests[data.message] = data.message !== null;",
+									"}",
+									"else {",
+									"    postman.setEnvironmentVariable(\"folioId\", data.folioId);",
+									"    tests[\"Status code is 200\"] = responseCode.code === 200;",
+									"    tests[\"Coupons Present\"] = data.coupons && data.coupons.length > 0;",
+									"}",
+									"",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/folio/{{folioId}}/Coupon",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"folio",
+								"{{folioId}}",
+								"Coupon"
+							]
+						},
+						"description": "Version 5 of the call that retrieves the coupons assigned to a given folio"
+					},
+					"response": []
+				},
+				{
+					"name": "Folio/{{folioId}}/Redeemable",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var response = responseCode.code;",
+									"var data = JSON.parse(responseBody);",
+									"",
+									"if (response === 200) {",
+									"    tests[\"Status code is 200\"] = response === 200;",
+									"    postman.setEnvironmentVariable(\"redeemableId\", data.redeemables[0].redeemableId);",
+									"    tests[\"Folio Has Redeemables\"] = data.redeemables && data.redeemables.length > 0;",
+									"}",
+									"",
+									"else if (response === 404) {",
+									"    tests[\"Status code is 404\"] = response === 404;",
+									"    postman.setEnvironmentVariable(\"redeemableId\", \"00000000-0000-0000-0000-000000000000\");",
+									"    tests[data.message] = data.message;    ",
+									"}",
+									"",
+									"else { ",
+									"    tests[\"Status code is \" + response] = response !== 200 || response !== 404;",
+									"    tests[data.message] = data.message !== null;",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (environment.folioId === undefined) { ",
+									"    postman.setEnvironmentVariable(\"folioId\", \"00000000-0000-0000-0000-000000000000\");    ",
+									"}",
+									"",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/folio/{{folioId}}/redeemable",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"folio",
+								"{{folioId}}",
+								"redeemable"
+							]
+						},
+						"description": "Version 5 of the call that retrieves the redeemables for a given folio"
+					},
+					"response": []
+				},
+				{
+					"name": "ticket/ticketAndPassesProducts/{{parkId}}",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/ticket/ticketAndPassesProducts/{{parkId}}",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"ticket",
+								"ticketAndPassesProducts",
+								"{{parkId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Food Ordering",
+			"item": [
+				{
+					"name": "FoodOrdering/{{parkId}}/locations",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"",
+									"var response = responseCode.code;",
+									"var data = JSON.parse(responseBody);",
+									"var env = environment[\"environment\"];",
+									"postman.setEnvironmentVariable(\"folioId\", data.folioId);",
+									"",
+									"",
+									"if(env === \"Production\"){",
+									"    if (response === 200) {",
+									"        tests[\"Status code is 200\"] = responseCode.code === 200;",
+									"        tests[\"Have Folio\"] = data.folioId && data.folioId.length > 0;",
+									"    }",
+									"    ",
+									"    else {",
+									"        tests[\"Status code is \" + response] = response !== 200;",
+									"        tests[data.message] = data.message !== null;",
+									"    }",
+									"}",
+									"else",
+									"{",
+									"        ",
+									"        tests[\"Status code is \" + response] = response;",
+									"        tests[data.message] = data.message !== null;",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"var baseMediaNumber = environment.mediaNumber;",
+									"",
+									"if (!baseMediaNumber || 0 === baseMediaNumber.length) {postman.setEnvironmentVariable(\"mediaNumber\", \"01010000161580090895\");",
+									"}",
+									"",
+									"var lastName = environment.lastName;",
+									"if (!lastName || 0 === lastName.length) {",
+									"    postman.setEnvironmentVariable(\"lastName\", \"Test\");",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/FoodOrdering/{{parkId}}/locations",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"FoodOrdering",
+								"{{parkId}}",
+								"locations"
+							]
+						},
+						"description": "Version 5 of the call that retrieves the folio for a given media number"
+					},
+					"response": []
+				},
+				{
+					"name": "FoodOrdering/history",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"",
+									"var response = responseCode.code;",
+									"var data = JSON.parse(responseBody);",
+									"var env = environment[\"environment\"];",
+									"postman.setEnvironmentVariable(\"folioId\", data.folioId);",
+									"",
+									"",
+									"if(env === \"Production\"){",
+									"    if (response === 200) {",
+									"        tests[\"Status code is 200\"] = responseCode.code === 200;",
+									"        tests[\"Have Folio\"] = data.folioId && data.folioId.length > 0;",
+									"    }",
+									"    ",
+									"    else {",
+									"        tests[\"Status code is \" + response] = response !== 200;",
+									"        tests[data.message] = data.message !== null;",
+									"    }",
+									"}",
+									"else",
+									"{",
+									"        ",
+									"        tests[\"Status code is \" + response] = response;",
+									"        tests[data.message] = data.message !== null;",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"var baseMediaNumber = environment.mediaNumber;",
+									"",
+									"if (!baseMediaNumber || 0 === baseMediaNumber.length) {postman.setEnvironmentVariable(\"mediaNumber\", \"01010000161580090895\");",
+									"}",
+									"",
+									"var lastName = environment.lastName;",
+									"if (!lastName || 0 === lastName.length) {",
+									"    postman.setEnvironmentVariable(\"lastName\", \"Test\");",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"device_guid\": \"1bca97e0-71da-4db0-a0fc-4c0313907432\",\r\n    \"external_secret_id\": \"a0de9961-e380-4c5a-861b-8259b4d75074\",\r\n    \"oauth_token\": \"1LaHEfz5m7nchswINZRTRyYP1Ow1ZZD4U3NahK0p\",\r\n    \"oauth_token_secret\": \"DcrzOa9CAXYWSBktxK4wixr0dupFhG9HdObOYfVt\",\r\n    \"user_uuid\": \"3c008938-a430-4267-a879-a97dab3afee3\"\r\n}"
+						},
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/FoodOrdering/history",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"FoodOrdering",
+								"history"
+							]
+						},
+						"description": "Version 5 of the call that retrieves the folio for a given media number"
+					},
+					"response": []
+				},
+				{
+					"name": "FoodOrdering/{{parkId}}/location",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"",
+									"var response = responseCode.code;",
+									"var data = JSON.parse(responseBody);",
+									"var env = environment[\"environment\"];",
+									"postman.setEnvironmentVariable(\"folioId\", data.folioId);",
+									"",
+									"",
+									"if(env === \"Production\"){",
+									"    if (response === 200) {",
+									"        tests[\"Status code is 200\"] = responseCode.code === 200;",
+									"        tests[\"Have Folio\"] = data.folioId && data.folioId.length > 0;",
+									"    }",
+									"    ",
+									"    else {",
+									"        tests[\"Status code is \" + response] = response !== 200;",
+									"        tests[data.message] = data.message !== null;",
+									"    }",
+									"}",
+									"else",
+									"{",
+									"        ",
+									"        tests[\"Status code is \" + response] = response;",
+									"        tests[data.message] = data.message !== null;",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"var baseMediaNumber = environment.mediaNumber;",
+									"",
+									"if (!baseMediaNumber || 0 === baseMediaNumber.length) {postman.setEnvironmentVariable(\"mediaNumber\", \"01010000161580090895\");",
+									"}",
+									"",
+									"var lastName = environment.lastName;",
+									"if (!lastName || 0 === lastName.length) {",
+									"    postman.setEnvironmentVariable(\"lastName\", \"Test\");",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n        \"drupalParkId\" : 1,\r\n        \"drupalRestaurantId\" : 1277,\r\n        \"timeSlot\": \"2023-04-21T07:30:00\"\r\n}"
+						},
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/FoodOrdering/location",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"FoodOrdering",
+								"location"
+							]
+						},
+						"description": "Version 5 of the call that retrieves the folio for a given media number"
+					},
+					"response": []
+				},
+				{
+					"name": "FoodOrdering/total",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"",
+									"var response = responseCode.code;",
+									"var data = JSON.parse(responseBody);",
+									"var env = environment[\"environment\"];",
+									"postman.setEnvironmentVariable(\"folioId\", data.folioId);",
+									"",
+									"",
+									"if(env === \"Production\"){",
+									"    if (response === 200) {",
+									"        tests[\"Status code is 200\"] = responseCode.code === 200;",
+									"        tests[\"Have Folio\"] = data.folioId && data.folioId.length > 0;",
+									"    }",
+									"    ",
+									"    else {",
+									"        tests[\"Status code is \" + response] = response !== 200;",
+									"        tests[data.message] = data.message !== null;",
+									"    }",
+									"}",
+									"else",
+									"{",
+									"        ",
+									"        tests[\"Status code is \" + response] = response;",
+									"        tests[data.message] = data.message !== null;",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"var baseMediaNumber = environment.mediaNumber;",
+									"",
+									"if (!baseMediaNumber || 0 === baseMediaNumber.length) {postman.setEnvironmentVariable(\"mediaNumber\", \"01010000161580090895\");",
+									"}",
+									"",
+									"var lastName = environment.lastName;",
+									"if (!lastName || 0 === lastName.length) {",
+									"    postman.setEnvironmentVariable(\"lastName\", \"Test\");",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"bag\": {\r\n        \"parkId\": 1,\r\n        \"drupalParkId\": 1,\r\n        \"drupalRestaurantId\": 1277,\r\n        \"venueUuid\": \"3c6044d1-b860-4626-b8e1-d48c66009c22\",\r\n        \"standUuid\": \"1cbd6639-eadc-4e42-a5e4-34a0131f4b43\",\r\n        \"standMenuUuid\": \"4030ab68-7b4c-4ba1-8802-18ffcda877b2\",\r\n        \"orderId\": \"596967a7-202e-4957-b43c-29b991a2cc39\",\r\n        \"folioIds\": [\r\n            \"a71e0ef9-e8c8-ed11-8175-005056ae7235\",\r\n            \"786d6cfd-eac8-ed11-8175-005056ae7235\"\r\n        ],\r\n        \"accessToken\": {\r\n            \"user_uuid\": \"acffa8d5-b1b6-4df9-a149-89c228a73bae\",\r\n            \"device_guid\": \"c6264488-d31d-41a3-8414-52dcd6f03df7\",\r\n            \"oauth_token\": \"jioisgYNAXHm767cE9E6lHRrVQo1rYqXx8zGPoax\",\r\n            \"oauth_token_secret\": \"h29sciiavu03zeQM3MU9O2HgmWrj8MRS4vIrVsDj\",\r\n            \"external_secret_id\": \"cc7d78a9-c446-422d-abc8-64ff5c285c00\"\r\n        },\r\n        \"affiliations\": [],\r\n        \"discounts\": [],\r\n        \"timeSlot\": null,\r\n        \"tenders\": [],\r\n        \"items\": [\r\n            {\r\n                \"uuid\": \"616e3ae7-c359-4188-8bfa-77e64b86153d\",\r\n                \"quantity\": 1,\r\n                \"modifiers\": [\r\n                    {\r\n                        \"uuid\": \"d2b73672-02dc-457e-a642-513dbd3dc358\",\r\n                        \"quantity\": 1,\r\n                        \"modifierType\": \"Flavors\"\r\n                    },\r\n                    {\r\n                        \"uuid\": \"46f14041-31ab-4485-aca4-23cb2cbd939c\",\r\n                        \"quantity\": 1,\r\n                        \"modifierType\": \"Extra\"\r\n                    },\r\n                    {\r\n                        \"uuid\": \"ad35ad9f-c599-4a36-9688-62e88954b3b9\",\r\n                        \"quantity\": 1,\r\n                        \"modifierType\": \"Ingredients\"\r\n                    }\r\n                ]\r\n            }\r\n        ],\r\n        \"paymentNonce\": null,\r\n        \"paymentType\": null,\r\n        \"discountFolioId\": null\r\n    }\r\n}"
+						},
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/FoodOrdering/total",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"FoodOrdering",
+								"total"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "FoodOrdering/status",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"",
+									"var response = responseCode.code;",
+									"var data = JSON.parse(responseBody);",
+									"var env = environment[\"environment\"];",
+									"postman.setEnvironmentVariable(\"folioId\", data.folioId);",
+									"",
+									"",
+									"if(env === \"Production\"){",
+									"    if (response === 200) {",
+									"        tests[\"Status code is 200\"] = responseCode.code === 200;",
+									"        tests[\"Have Folio\"] = data.folioId && data.folioId.length > 0;",
+									"    }",
+									"    ",
+									"    else {",
+									"        tests[\"Status code is \" + response] = response !== 200;",
+									"        tests[data.message] = data.message !== null;",
+									"    }",
+									"}",
+									"else",
+									"{",
+									"        ",
+									"        tests[\"Status code is \" + response] = response;",
+									"        tests[data.message] = data.message !== null;",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"var baseMediaNumber = environment.mediaNumber;",
+									"",
+									"if (!baseMediaNumber || 0 === baseMediaNumber.length) {postman.setEnvironmentVariable(\"mediaNumber\", \"01010000161580090895\");",
+									"}",
+									"",
+									"var lastName = environment.lastName;",
+									"if (!lastName || 0 === lastName.length) {",
+									"    postman.setEnvironmentVariable(\"lastName\", \"Test\");",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"accessToken\": {\r\n        \"device_guid\": \"1bca97e0-71da-4db0-a0fc-4c0313907432\",\r\n        \"external_secret_id\": \"a0de9961-e380-4c5a-861b-8259b4d75074\",\r\n        \"oauth_token\": \"1LaHEfz5m7nchswINZRTRyYP1Ow1ZZD4U3NahK0p\",\r\n        \"oauth_token_secret\": \"DcrzOa9CAXYWSBktxK4wixr0dupFhG9HdObOYfVt\",\r\n        \"user_uuid\": \"3c008938-a430-4267-a879-a97dab3afee3\"\r\n    },\r\n    \"orderId\": \"9b7fabff-9d6a-4d66-868d-a8458112f363\",\r\n    \"parkId\": 1\r\n}"
+						},
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/FoodOrdering/status/",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"FoodOrdering",
+								"status",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "FoodOrdering/complete",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"",
+									"var response = responseCode.code;",
+									"var data = JSON.parse(responseBody);",
+									"var env = environment[\"environment\"];",
+									"postman.setEnvironmentVariable(\"folioId\", data.folioId);",
+									"",
+									"",
+									"if(env === \"Production\"){",
+									"    if (response === 200) {",
+									"        tests[\"Status code is 200\"] = responseCode.code === 200;",
+									"        tests[\"Have Folio\"] = data.folioId && data.folioId.length > 0;",
+									"    }",
+									"    ",
+									"    else {",
+									"        tests[\"Status code is \" + response] = response !== 200;",
+									"        tests[data.message] = data.message !== null;",
+									"    }",
+									"}",
+									"else",
+									"{",
+									"        ",
+									"        tests[\"Status code is \" + response] = response;",
+									"        tests[data.message] = data.message !== null;",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"var baseMediaNumber = environment.mediaNumber;",
+									"",
+									"if (!baseMediaNumber || 0 === baseMediaNumber.length) {postman.setEnvironmentVariable(\"mediaNumber\", \"01010000161580090895\");",
+									"}",
+									"",
+									"var lastName = environment.lastName;",
+									"if (!lastName || 0 === lastName.length) {",
+									"    postman.setEnvironmentVariable(\"lastName\", \"Test\");",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"bag\": {\r\n        \"parkId\": 5,\r\n        \"accessToken\": {\r\n            \"device_guid\": \"11d04940-60b8-4d4d-ac19-ea0277762cb4\",\r\n            \"external_secret_id\": \"b000206f-6ff6-4b93-b10f-41b6b50f2a11\",\r\n            \"oauth_token\": \"AJhXG1zqeSvdAD53oaFDIRGVMcVn3S7gJSQ8JkPA\",\r\n            \"oauth_token_secret\": \"3dWlqPgPLLVvTAjhCarxlS2IpwtZgLapeVZgH52z\",\r\n            \"user_uuid\": \"f49c306c-c078-42aa-98ec-b2058b8df96a\"\r\n        },\r\n        \"folioIds\": [],\r\n        \"discounts\": [],\r\n        \"tenders\": [\r\n            {\r\n                \"amountInCents\": 1399,\r\n                \"tenderType\": \"credit_card\"\r\n            }\r\n        ],\r\n        \"paymentType\": \"Visa\",\r\n        \"drupalRestaurantId\": 42723,\r\n        \"standMenuUuid\": \"d449d692-6909-4204-9d19-120f2856a9af\",\r\n        \"timeSlot\": \"2022-07-07T03:00:00\",\r\n        \"drupalParkId\": 6,\r\n        \"orderId\": \"f8b25dec-b96d-41d1-ad95-73c2c7ce498c\",\r\n        \"paymentNonce\": \"tokencc_bh_975w8s_5nk34k_6sqkq6_z8jwzj_5ky\",\r\n        \"standUuid\": \"886737ff-73bf-4ca9-875b-4d35f0be5a7d\",\r\n        \"items\": [\r\n            {\r\n                \"quantity\": 1,\r\n                \"dining\": [],\r\n                \"lineItemUuid\": \"2f9dacef-dbff-4b52-9523-6e60edfa3e8e\",\r\n                \"modifiers\": [],\r\n                \"uuid\": \"e7b8c460-fcca-4cbe-86f4-494c908daba4\"\r\n            }\r\n        ],\r\n        \"affiliations\": [],\r\n        \"venueUuid\": \"0b914f46-a991-415a-821d-1c17929659b6\"\r\n    }\r\n}"
+						},
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/FoodOrdering/complete",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"FoodOrdering",
+								"complete"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "FoodOrdering/token",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"",
+									"var response = responseCode.code;",
+									"var data = JSON.parse(responseBody);",
+									"var env = environment[\"environment\"];",
+									"postman.setEnvironmentVariable(\"folioId\", data.folioId);",
+									"",
+									"",
+									"if(env === \"Production\"){",
+									"    if (response === 200) {",
+									"        tests[\"Status code is 200\"] = responseCode.code === 200;",
+									"        tests[\"Have Folio\"] = data.folioId && data.folioId.length > 0;",
+									"    }",
+									"    ",
+									"    else {",
+									"        tests[\"Status code is \" + response] = response !== 200;",
+									"        tests[data.message] = data.message !== null;",
+									"    }",
+									"}",
+									"else",
+									"{",
+									"        ",
+									"        tests[\"Status code is \" + response] = response;",
+									"        tests[data.message] = data.message !== null;",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"var baseMediaNumber = environment.mediaNumber;",
+									"",
+									"if (!baseMediaNumber || 0 === baseMediaNumber.length) {postman.setEnvironmentVariable(\"mediaNumber\", \"01010000161580090895\");",
+									"}",
+									"",
+									"var lastName = environment.lastName;",
+									"if (!lastName || 0 === lastName.length) {",
+									"    postman.setEnvironmentVariable(\"lastName\", \"Test\");",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"accessToken\" : {\r\n    \"device_guid\" : \"924bbd43-bb22-478e-8861-5474392d525b\",\r\n    \"oauth_token_secret\" : \"aM6F3cT0KagXmcTYcREmHQfPiNkhybtriCQ8881i\",\r\n    \"external_secret_id\" : \"f241bbc9-a923-40b8-b4c9-84103dd1f544\",\r\n    \"user_uuid\" : \"d16043b1-8cab-4d7a-be43-c13f612ba535\",\r\n    \"oauth_token\" : \"3Fmkc1Qyikipj6zVgsTVtkOMknBTd6Gg0eUZ5Pt6\"\r\n  }\r\n}"
+						},
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/FoodOrdering/token",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"FoodOrdering",
+								"token"
+							]
+						},
+						"description": "Version 5 of the call that retrieves the folio for a given media number"
+					},
+					"response": []
+				},
+				{
+					"name": "FoodOrdering/memberdiscounts",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"",
+									"var response = responseCode.code;",
+									"var data = JSON.parse(responseBody);",
+									"var env = environment[\"environment\"];",
+									"postman.setEnvironmentVariable(\"folioId\", data.folioId);",
+									"",
+									"",
+									"if(env === \"Production\"){",
+									"    if (response === 200) {",
+									"        tests[\"Status code is 200\"] = responseCode.code === 200;",
+									"        tests[\"Have Folio\"] = data.folioId && data.folioId.length > 0;",
+									"    }",
+									"    ",
+									"    else {",
+									"        tests[\"Status code is \" + response] = response !== 200;",
+									"        tests[data.message] = data.message !== null;",
+									"    }",
+									"}",
+									"else",
+									"{",
+									"        ",
+									"        tests[\"Status code is \" + response] = response;",
+									"        tests[data.message] = data.message !== null;",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"var baseMediaNumber = environment.mediaNumber;",
+									"",
+									"if (!baseMediaNumber || 0 === baseMediaNumber.length) {postman.setEnvironmentVariable(\"mediaNumber\", \"01010000161580090895\");",
+									"}",
+									"",
+									"var lastName = environment.lastName;",
+									"if (!lastName || 0 === lastName.length) {",
+									"    postman.setEnvironmentVariable(\"lastName\", \"Test\");",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n   \"folioIds\":[\r\n      \"1d0b9fa8-349c-ec11-8153-005056ae5e3a\",\r\n      \"7d5af4de-2993-ed11-8171-005056ae41ac\"\r\n   ],\r\n   \"scanParkId\":1\r\n}"
+						},
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/FoodOrdering/memberdiscounts",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"FoodOrdering",
+								"memberdiscounts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "FoodOrdering/dininginfo",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"",
+									"var response = responseCode.code;",
+									"var data = JSON.parse(responseBody);",
+									"var env = environment[\"environment\"];",
+									"postman.setEnvironmentVariable(\"folioId\", data.folioId);",
+									"",
+									"",
+									"if(env === \"Production\"){",
+									"    if (response === 200) {",
+									"        tests[\"Status code is 200\"] = responseCode.code === 200;",
+									"        tests[\"Have Folio\"] = data.folioId && data.folioId.length > 0;",
+									"    }",
+									"    ",
+									"    else {",
+									"        tests[\"Status code is \" + response] = response !== 200;",
+									"        tests[data.message] = data.message !== null;",
+									"    }",
+									"}",
+									"else",
+									"{",
+									"        ",
+									"        tests[\"Status code is \" + response] = response;",
+									"        tests[data.message] = data.message !== null;",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"var baseMediaNumber = environment.mediaNumber;",
+									"",
+									"if (!baseMediaNumber || 0 === baseMediaNumber.length) {postman.setEnvironmentVariable(\"mediaNumber\", \"01010000161580090895\");",
+									"}",
+									"",
+									"var lastName = environment.lastName;",
+									"if (!lastName || 0 === lastName.length) {",
+									"    postman.setEnvironmentVariable(\"lastName\", \"Test\");",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							},
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"bag\": {\r\n        \"parkId\": 1,\r\n        \"drupalParkId\": 1,\r\n        \"drupalRestaurantId\": 1277,\r\n        \"venueUuid\": \"3c6044d1-b860-4626-b8e1-d48c66009c22\",\r\n        \"standUuid\": \"1cbd6639-eadc-4e42-a5e4-34a0131f4b43\",\r\n        \"standMenuUuid\": \"4030ab68-7b4c-4ba1-8802-18ffcda877b2\",\r\n        \"orderId\": \"596967a7-202e-4957-b43c-29b991a2cc39\",\r\n        \"folioIds\": [\r\n            \"a71e0ef9-e8c8-ed11-8175-005056ae7235\",\r\n            \"786d6cfd-eac8-ed11-8175-005056ae7235\"\r\n        ],\r\n        \"accessToken\": {\r\n            \"user_uuid\": \"acffa8d5-b1b6-4df9-a149-89c228a73bae\",\r\n            \"device_guid\": \"c6264488-d31d-41a3-8414-52dcd6f03df7\",\r\n            \"oauth_token\": \"jioisgYNAXHm767cE9E6lHRrVQo1rYqXx8zGPoax\",\r\n            \"oauth_token_secret\": \"h29sciiavu03zeQM3MU9O2HgmWrj8MRS4vIrVsDj\",\r\n            \"external_secret_id\": \"cc7d78a9-c446-422d-abc8-64ff5c285c00\"\r\n        },\r\n        \"affiliations\": [],\r\n        \"discounts\": [],\r\n        \"timeSlot\": null,\r\n        \"tenders\": [],\r\n        \"items\": [\r\n            {\r\n                \"uuid\": \"616e3ae7-c359-4188-8bfa-77e64b86153d\",\r\n                \"quantity\": 1,\r\n                \"modifiers\": [\r\n                    {\r\n                        \"uuid\": \"d2b73672-02dc-457e-a642-513dbd3dc358\",\r\n                        \"quantity\": 1,\r\n                        \"modifierType\": \"Flavors\"\r\n                    },\r\n                    {\r\n                        \"uuid\": \"46f14041-31ab-4485-aca4-23cb2cbd939c\",\r\n                        \"quantity\": 1,\r\n                        \"modifierType\": \"Extra\"\r\n                    },\r\n                    {\r\n                        \"uuid\": \"ad35ad9f-c599-4a36-9688-62e88954b3b9\",\r\n                        \"quantity\": 1,\r\n                        \"modifierType\": \"Ingredients\"\r\n                    }\r\n                ]\r\n            }\r\n        ],\r\n        \"paymentNonce\": null,\r\n        \"paymentType\": null,\r\n        \"discountFolioId\": null\r\n    }\r\n}"
+						},
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/FoodOrdering/dininginfo",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"FoodOrdering",
+								"dininginfo"
+							]
+						},
+						"description": "Version 5 of the call that retrieves the folio for a given media number"
+					},
+					"response": []
+				},
+				{
+					"name": "FoodOrdering/notifications/token",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"",
+									"var response = responseCode.code;",
+									"var data = JSON.parse(responseBody);",
+									"var env = environment[\"environment\"];",
+									"postman.setEnvironmentVariable(\"folioId\", data.folioId);",
+									"",
+									"",
+									"if(env === \"Production\"){",
+									"    if (response === 200) {",
+									"        tests[\"Status code is 200\"] = responseCode.code === 200;",
+									"        tests[\"Have Folio\"] = data.folioId && data.folioId.length > 0;",
+									"    }",
+									"    ",
+									"    else {",
+									"        tests[\"Status code is \" + response] = response !== 200;",
+									"        tests[data.message] = data.message !== null;",
+									"    }",
+									"}",
+									"else",
+									"{",
+									"        ",
+									"        tests[\"Status code is \" + response] = response;",
+									"        tests[data.message] = data.message !== null;",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"var baseMediaNumber = environment.mediaNumber;",
+									"",
+									"if (!baseMediaNumber || 0 === baseMediaNumber.length) {postman.setEnvironmentVariable(\"mediaNumber\", \"01010000161580090895\");",
+									"}",
+									"",
+									"var lastName = environment.lastName;",
+									"if (!lastName || 0 === lastName.length) {",
+									"    postman.setEnvironmentVariable(\"lastName\", \"Test\");",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"apnsToken\": \"123\"\r\n}"
+						},
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/FoodOrdering/notifications/token",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"FoodOrdering",
+								"notifications",
+								"token"
+							]
+						},
+						"description": "Version 5 of the call that retrieves the folio for a given media number"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Gaming House",
+			"item": [
+				{
+					"name": "My Reservations",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{mobileAppToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/GamerHouse/myReservations/{{deviceId}}",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"GamerHouse",
+								"myReservations",
+								"{{deviceId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Available Timeslots",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{mobileAppToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/GamerHouse/scheduleBlocksAvailable?parkId={{parkId}}&stationType=1",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"GamerHouse",
+								"scheduleBlocksAvailable"
+							],
+							"query": [
+								{
+									"key": "parkId",
+									"value": "{{parkId}}"
+								},
+								{
+									"key": "stationType",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Reservation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{mobileAppToken}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"user\": {\n        \"firstName\": \"Ciaran\",\n        \"lastName\": \"Sloan\",\n        \"age\": 35,\n        \"email\": \"ciaran+8@fueled.com\",\n        \"phone\": \"2021001000\",\n        \"deviceID\": \"{{deviceId}}\"\n    },\n    \"parkId\": 1,\n    \"stationType\": 1,\n    \"timeslot\": \"2023-06-28T10:30:00\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/GamerHouse/reservation",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"GamerHouse",
+								"reservation"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Reservation",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{mobileAppToken}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"user\": {\n        \"firstName\": \"Ciaran\",\n        \"lastName\": \"Sloan\",\n        \"age\": 35,\n        \"email\": \"ciaran+8@fueled.com\",\n        \"phone\": \"2021001000\",\n        \"deviceID\": \"{{deviceId}}\"\n    },\n    \"parkId\": 1,\n    \"stationType\": 1,\n    \"timeslot\": \"2023-06-28T10:30:00\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/GamerHouse/reservation/{{reservationId}}",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"GamerHouse",
+								"reservation",
+								"{{reservationId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Register Sweepstakes",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{mobileAppToken}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"firstName\": \"Ciaran\",\n    \"lastName\": \"Sloan\",\n    \"age\": 35,\n    \"email\": \"ciaran@fueled.com\",\n    \"phone\": \"2021001000\",\n    \"parentFirstName\": \"Joe\",\n    \"parentLastName\": \"Bloggs\",\n    \"parentEmail\": \"joe@bloggs.com\",\n    \"parentPhone\": \"2021001000\",\n    \"isTermAgreed\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/GamerHouse/register",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"GamerHouse",
+								"register"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Park",
+			"item": [
+				{
+					"name": "Park",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var response = responseCode.code;",
+									"var data = JSON.parse(responseBody);",
+									"if (response === 200) {",
+									"    ",
+									"    postman.setEnvironmentVariable(\"parkId\", data.parks[0].parkId);",
+									"    ",
+									"    tests[\"Status code is 200\"] = responseCode.code === 200;",
+									"    tests[\"Parks exist\"] = data.parks && data.parks.length > 0;",
+									"    tests[\"SFOT exists\"] = data.parks[0].parkId === 1;",
+									"    tests[\"SFOG exists\"] = data.parks[1].parkId === 2;",
+									"    tests[\"SFSL exists\"] = data.parks[2].parkId === 3;",
+									"    tests[\"SFGA exists\"] = data.parks[3].parkId === 5;",
+									"    tests[\"SFMM exists\"] = data.parks[4].parkId === 6;",
+									"    tests[\"SFGAM exists\"] = data.parks[5].parkId === 7;",
+									"    tests[\"SFOT exists\"] = data.parks[6].parkId === 8;",
+									"    tests[\"SFHHA exists\"] = data.parks[7].parkId === 10;",
+									"    tests[\"SFHHLA exists\"] = data.parks[8].parkId === 11;",
+									"    tests[\"SFA exists\"] = data.parks[9].parkId === 14;",
+									"    tests[\"SFDK exists\"] = data.parks[10].parkId === 17;",
+									"    tests[\"SFNE exists\"] = data.parks[11].parkId === 20;",
+									"    tests[\"HHNY/HHNJ exists\"] = data.parks[12].parkId === 23;",
+									"    tests[\"SFGE exists\"] = data.parks[13].parkId === 24;",
+									"    tests[\"SFWW exists\"] = data.parks[14].parkId === 25;",
+									"    tests[\"SFMX exists\"] = data.parks[15].parkId === 28;",
+									"    tests[\"SFLR exists\"] = data.parks[16].parkId === 29;",
+									"    tests[\"SFHHOX exists\"] = data.parks[17].parkId === 32;",
+									"    tests[\"SFHHCO exists\"] = data.parks[18].parkId === 42;",
+									"   ",
+									"}",
+									"",
+									"else {",
+									"    tests[\"Status code is \" + response] = response !== 200;",
+									"    tests[\"An error has occured: \" + data.message] = data.message !== null;",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/park",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"park"
+							]
+						},
+						"description": "Version 6 of the call that retrieves a list of all parks."
+					},
+					"response": []
+				},
+				{
+					"name": "Park/{{parkId}}",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var response = responseCode.code;",
+									"var data = JSON.parse(responseBody);",
+									"",
+									"if (response === 200) {",
+									"    tests[\"Status code is 200\"] = responseCode.code === 200",
+									"    tests[\"Park exists\"] = data.abbreviation && data.abbreviation.length > 0;",
+									"}",
+									"",
+									"else {",
+									"    tests[\"Status code is \" + response] = response !== 200;",
+									"    tests[data.message] = data.message !== null;",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/park/{{parkId}}",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"park",
+								"{{parkId}}"
+							]
+						},
+						"description": "Version 6 of the call that retrieves the details of a park given the specified park Id."
+					},
+					"response": []
+				},
+				{
+					"name": "Park/{{parkId}}/coupon",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var response = responseCode.code;",
+									"var data = JSON.parse(responseBody);",
+									"",
+									"if (response === 200) {",
+									"    tests[\"Status code is 200\"] = responseCode.code === 200;",
+									"    tests[\"Coupons exists\"] = data.coupons && data.coupons.length > 0;    ",
+									"}",
+									"",
+									"else if (responseCode.code === 404){",
+									"    tests[\"Status code is 404\"] = responseCode.code === 404;",
+									"    tests[\"Coupons not found\"] = !data.coupons;",
+									"}",
+									"",
+									"else{",
+									"    tests[\"Status code is \" + response] = response !== 200 || response !== 400;",
+									"    tests[\"An error has occured: \" + data.message] = response !== 200 || response !== 400;",
+									"}",
+									"",
+									"",
+									"",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/park/{{parkId}}/coupon",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"park",
+								"{{parkId}}",
+								"coupon"
+							]
+						},
+						"description": "Version 6 of the call that retrieves a list of all coupons available at the specified park."
+					},
+					"response": []
+				},
+				{
+					"name": "Park/{{parkId}}/event",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var response = responseCode.code;",
+									"var data = JSON.parse(responseBody);",
+									"",
+									"if (response === 200) {",
+									"    tests[\"Status code is \" + response] = response === 200;",
+									"    tests[\"Events exist\"] = data.parkEvents && data.parkEvents.length > 0;",
+									"    tests[\"Event has start date\"] = typeof(data.parkEvents[0].eventDates[0].eventStart) !== null",
+									"    tests[\"Event has end date\"] = typeof(data.parkEvents[0].eventDates[0].eventEnd) !== null",
+									"    tests[\"Event has event dates\"] = typeof(data.parkEvents[0].eventDates) !== null",
+									"}",
+									"",
+									"else  if (response === 404){",
+									"    ",
+									"    tests[\"Status code is \" + response] = response !== 200;",
+									"    tests[\"An error has occured: \" +  data.message] = data.message !== null;",
+									"}",
+									"",
+									"else{",
+									"    tests[\"Status code is \" + response] = response !== 200 || response !== 400;",
+									"    tests[\"An error has occured: \" + data.message] = response !== 200 || response !== 400;",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/park/{{parkId}}/event",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"park",
+								"{{parkId}}",
+								"event"
+							]
+						},
+						"description": "Version 6 of the call that retrieves a list of all events at the specified park."
+					},
+					"response": []
+				},
+				{
+					"name": "Park/{{parkId}}/restaurant",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var response = responseCode.code;",
+									"var data = JSON.parse(responseBody);",
+									"",
+									"if (response === 200) {",
+									"    tests[\"Status code is 200\"] = response === 200;",
+									"    tests[\"Restaurants exist\"] = data.restaurants && data.restaurants.length > 0;    ",
+									"}",
+									"",
+									"else if (response === 404) {",
+									"    tests[\"Status code is 404\"] = response === 404;",
+									"    tests[\"Restaurants list not found\"] = data.message !== null;    ",
+									"}",
+									"",
+									"else { ",
+									"    tests[\"Status code is \" + response] = response !== 200 || response !== 404;",
+									"    tests[\"An error has occured: \" + data.message] = data.message !== null;",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/park/{{parkId}}/restaurant",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"park",
+								"{{parkId}}",
+								"restaurant"
+							]
+						},
+						"description": "Version 6 of the call that retrieves the restaurants for the specified park."
+					},
+					"response": []
+				},
+				{
+					"name": "Park/{{parkId}}/ride",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var response = responseCode.code;",
+									"var data = JSON.parse(responseBody);",
+									"",
+									"if (response === 200) {",
+									"    tests[\"Status code is 200\"] = response === 200;",
+									"       tests[\"Rides exist\"] = data.rides && data.rides.length > 0;    ",
+									"}",
+									"",
+									"else if (response === 404) {",
+									"    tests[\"Status code is 404\"] = response === 404;",
+									"    tests[data.message] = data.message !== null;    ",
+									"}",
+									"",
+									"else { ",
+									"    tests[\"Status code is \" + response] = response !== 200 || response !== 404;",
+									"    tests[\"An error has occured: \" + data.message] = data.message !== null;",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/park/{{parkId}}/ride",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"park",
+								"{{parkId}}",
+								"ride"
+							]
+						},
+						"description": "Version 5 of the call that retrieves the rides for the specified park."
+					},
+					"response": []
+				},
+				{
+					"name": "Park/{{parkId}}/shop",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var response = responseCode.code;",
+									"var data = JSON.parse(responseBody);",
+									"",
+									"if (response === 200) {",
+									"    tests[\"Status code is 200\"] = response === 200;",
+									"    tests[\"Shops exist\"] = data.shops && data.shops.length > 0;    ",
+									"}",
+									"",
+									"else if (response === 404) {",
+									"    tests[\"Status code is 404\"] = response === 404;",
+									"    tests[data.message] = data.message;    ",
+									"}",
+									"",
+									"else { ",
+									"    tests[\"Status code is \" + response] = response !== 200 || response !== 404;",
+									"    tests[\"An error has occured: \" + data.message] = data.message !== null;",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/park/{{parkId}}/shop",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"park",
+								"{{parkId}}",
+								"shop"
+							]
+						},
+						"description": "Version 6 of the call that retrieves the shops for the specified park."
+					},
+					"response": []
+				},
+				{
+					"name": "Park/{{parkId}}/entertainment",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var response = responseCode.code;",
+									"var data = JSON.parse(responseBody);",
+									"",
+									"if (response === 200) {",
+									"    tests[\"Status code is 200\"] = response === 200;",
+									"    tests[\"Shows exists\"] = data.shows.length > 0;",
+									"}",
+									"",
+									"else if (response === 404) {",
+									"    tests[\"Status code is 404\"] = response === 404;",
+									"    tests[data.message] = data.message;    ",
+									"}",
+									"",
+									"else { ",
+									"    tests[\"Status code is \" + response] = response !== 200 || response !== 404;",
+									"    tests[\"An error has occured: \" + data.message] = data.message !== null;",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA"
+							}
+						],
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/park/{{parkId}}/entertainment",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"park",
+								"{{parkId}}",
+								"entertainment"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Restaurant",
+			"item": [
+				{
+					"name": "Restaurant/{{restaurantId}}",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"tests[\"Status code is acceptable\"] = (responseCode.code === 200 || responseCode.code === 404);",
+									"",
+									"var data = JSON.parse(responseBody);",
+									"if (responseCode.code === 200) {",
+									"    tests[\"restaurant name exists\"] = data.name;",
+									"}",
+									"else if (responseCode.code === 404) {",
+									"    tests[\"restaurant does not exist - message reflects this\"] = data.message === \"No restaurant found for this restaurantId\"",
+									"}",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/restaurant/{{restaurantId}}",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"restaurant",
+								"{{restaurantId}}"
+							]
+						},
+						"description": "Retrieves the details of the specified restaurant id."
+					},
+					"response": []
+				}
+			],
+			"description": "Mobile API requests related to Restaurants."
+		},
+		{
+			"name": "Ride",
+			"item": [
+				{
+					"name": "Ride/{{rideId}}",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"tests[\"Status code is acceptable\"] = (responseCode.code === 200 || responseCode.code === 404);",
+									"",
+									"var data = JSON.parse(responseBody);",
+									"if (responseCode.code === 200) {",
+									"    tests[\"ride name exists\"] = data.name;",
+									"    tests[\"No wait time\"] = data.waitTime === \"WaitTimeDisabled\";",
+									"}",
+									"else if (responseCode.code === 404) {",
+									"    tests[\"ride does not exist - message reflects this\"] = data.message === \"No ride found for this rideId\"",
+									"}",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/ride/{{rideId}}",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"ride",
+								"{{rideId}}"
+							]
+						},
+						"description": "Retrieves the details of the ride for the specified ride id."
+					},
+					"response": []
+				}
+			],
+			"description": "Mobile API requests related to Rides."
+		},
+		{
+			"name": "Shop",
+			"item": [
+				{
+					"name": "shop/{{shopId}}",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"tests[\"Status code is acceptable\"] = (responseCode.code === 200 || responseCode.code === 404);",
+									"",
+									"var data = JSON.parse(responseBody);",
+									"if (responseCode.code === 200) {",
+									"    tests[\"shop name exists\"] = data.name;",
+									"}",
+									"else if (responseCode.code === 404) {",
+									"    tests[\"shop does not exist - message reflects this\"] = data.message === \"No shop found for this shopId\"",
+									"}",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "BEARER {{mobileAppToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "es-MX",
+								"disabled": true
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr-CA",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{ServerUri}}/{{version}}/shop/{{shopId}}",
+							"host": [
+								"{{ServerUri}}"
+							],
+							"path": [
+								"{{version}}",
+								"shop",
+								"{{shopId}}"
+							]
+						},
+						"description": "Retrieves the details of the shop for the specified shop id."
+					},
+					"response": []
+				}
+			],
+			"description": "Mobile API Requests related to shops / shopping."
+		}
+	]
+}

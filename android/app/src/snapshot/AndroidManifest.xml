@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:icon="@mipmap/ic_launcher_snapshot"
+        android:label="SF Snapshot"
+        android:roundIcon="@mipmap/ic_launcher_snapshot_round"
+        tools:replace="android:label,android:icon,android:roundIcon">
+
+        <activity
+            android:name=".debug.DevSettingsActivity"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_settings"
+            android:label="SF Settings"
+            android:roundIcon="@mipmap/ic_launcher_settings_round"
+            android:screenOrientation="portrait"
+            android:taskAffinity=".settings">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+</manifest>

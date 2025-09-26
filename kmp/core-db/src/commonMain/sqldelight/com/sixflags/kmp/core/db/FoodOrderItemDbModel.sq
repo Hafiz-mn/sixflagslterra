@@ -1,0 +1,28 @@
+import kotlin.String;
+import kotlin.collections.List;
+
+CREATE TABLE FoodOrderItemDbModel(
+    id TEXT NOT NULL PRIMARY KEY,
+    itemId TEXT NOT NULL,
+    orderId TEXT NOT NULL,
+    name TEXT NOT NULL,
+    modifiers TEXT AS List<String> NOT NULL,
+    linePrice INTEGER NOT NULL,
+    quantity INTEGER NOT NULL
+);
+
+getItemsForOrder:
+SELECT * FROM FoodOrderItemDbModel WHERE orderId = ? ORDER BY id;
+
+insertUpdateOrderItem:
+INSERT OR REPLACE INTO FoodOrderItemDbModel(id, itemId, orderId, name, modifiers, linePrice, quantity)
+VALUES (?, ?, ?, ?, ?, ?, ?);
+
+removeOrderItem:
+DELETE FROM FoodOrderItemDbModel WHERE id = ?;
+
+removeOrderItemsForOrder:
+DELETE FROM FoodOrderItemDbModel WHERE orderId = ?;
+
+removeAllOrderItems:
+DELETE FROM FoodOrderItemDbModel;

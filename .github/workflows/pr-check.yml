@@ -1,0 +1,94 @@
+name: Run PR Checks
+on:
+  pull_request:
+    branches:
+      - 'develop'
+      - 'release/*'
+    types: [ opened, synchronize, reopened, ready_for_review ]
+concurrency:
+  group: ${{ github.head_ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-13
+    timeout-minutes: 100
+    if: github.event.pull_request.draft == false
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v2
+      - name: Get changed files
+        id: changed-files
+        uses: tj-actions/changed-files@v41
+        with:
+          files_yaml: |
+            android:
+              - android/**
+            ios:
+              - ios/**
+            kmp:
+              - kmp/**
+              - .github/workflows/pr-check.yml
+              - fastlane
+      - name: Configure Check Type
+        run: |
+          echo "Configure PR Check Type:"
+          if [[ ${{ steps.changed-files.outputs.kmp_any_changed }} == true ]]; then
+            echo "Configuring run PR check for both platforms..."
+            echo "PLATFORM=both" >> $GITHUB_ENV
+          elif [[ ${{ steps.changed-files.outputs.android_any_changed }} == true && ${{ steps.changed-files.outputs.ios_any_changed }} == true ]]; then
+            echo "Configuring run PR check for both platforms..."
+            echo "PLATFORM=both" >> $GITHUB_ENV
+          elif [[ ${{ steps.changed-files.outputs.android_any_changed }} == true ]]; then
+            echo "Configuring run PR check for Android only..."
+            echo "PLATFORM=android" >> $GITHUB_ENV
+          elif [[ ${{ steps.changed-files.outputs.ios_any_changed }} == true ]]; then
+            echo "Configuring run PR check for iOS only..."
+            echo "PLATFORM=ios" >> $GITHUB_ENV
+          else
+            echo "Do not run PR checks..."
+            echo "PLATFORM=none" >> $GITHUB_ENV
+          fi
+      - name: Install JDK 17
+        if: ${{ env.PLATFORM != 'none' }}
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+      - name: Install Ruby
+        uses: ruby/setup-ruby@v1
+        if: ${{ env.PLATFORM != 'none' }}
+        with:
+          bundler-cache: true
+      - name: Set up Cache
+        uses: actions/cache@v3
+        if: ${{ env.PLATFORM != 'none' }}
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+      - name: Install Xcodes
+        if: ${{ env.PLATFORM != 'none' }}
+        run: brew install robotsandpencils/made/xcodes
+      - name: Run Formatting Checks and Tests
+        if: ${{ env.PLATFORM != 'none' }}
+        env:
+          BASE_URL_PROD: ${{ secrets.BASE_URL_PROD }}
+          CLIENT_ID_PROD_ANDROID: ${{ secrets.CLIENT_ID_PROD_ANDROID }}
+          CLIENT_SECRET_PROD_ANDROID: ${{ secrets.CLIENT_SECRET_PROD_ANDROID }}
+          CLIENT_ID_PROD_IOS: ${{ secrets.CLIENT_ID_PROD_IOS }}
+          CLIENT_SECRET_PROD_IOS: ${{ secrets.CLIENT_SECRET_PROD_IOS }}
+          BASE_URL_QA: ${{ secrets.BASE_URL_QA }}
+          CLIENT_ID_QA_ANDROID: ${{ secrets.CLIENT_ID_QA_ANDROID }}
+          CLIENT_SECRET_QA_ANDROID: ${{ secrets.CLIENT_SECRET_QA_ANDROID }}
+          CLIENT_ID_QA_IOS: ${{ secrets.CLIENT_ID_QA_IOS }}
+          CLIENT_SECRET_QA_IOS: ${{ secrets.CLIENT_SECRET_QA_IOS }}
+          APPCENTER_SECRET_ANDROID: ${{ secrets.APPCENTER_SECRET_ANDROID }}
+          QUANTUMMETRIC_SUBSCRIPTION: ${{ secrets.QUANTUMMETRIC_SUBSCRIPTION }}
+          QUANTUMMETRIC_UID: ${{ secrets.QUANTUMMETRIC_UID }}
+          AppCenterSecretIOS: ${{ secrets.APPCENTER_SECRET_IOS }}
+          CONCEPT_3D_BASE_URL: ${{ secrets.CONCEPT_3D_BASE_URL }}
+          CONCEPT_3D_API_KEY: ${{ secrets.CONCEPT_3D_API_KEY }}
+        run: bundle exec fastlane ${{ env.PLATFORM }} pr_check

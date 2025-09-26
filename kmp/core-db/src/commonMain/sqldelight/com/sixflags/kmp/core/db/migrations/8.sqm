@@ -1,0 +1,3 @@
+ALTER TABLE FolioRedeemableDbModel ADD COLUMN licensePlate TEXT;
+ALTER TABLE FolioRedeemableDbModel ADD COLUMN licensePlate2 TEXT;
+ALTER TABLE FolioRedeemableDbModel ADD COLUMN hasSpeedy INTEGER AS Boolean;

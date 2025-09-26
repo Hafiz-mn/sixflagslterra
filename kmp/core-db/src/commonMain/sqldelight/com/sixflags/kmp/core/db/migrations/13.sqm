@@ -1,0 +1,1 @@
+ALTER TABLE FoodOrderCreditDbModel ADD COLUMN creditItemId TEXT;

@@ -1,0 +1,26 @@
+import com.sixflags.kmp.core.domain.model.MenuItemModifier;
+import kotlin.collections.List;
+
+CREATE TABLE BagItemDbModel(
+    id TEXT PRIMARY KEY NOT NULL,
+    itemId TEXT NOT NULL,
+    quantity INTEGER NOT NULL,
+    modifiers TEXT AS List<MenuItemModifier> NOT NULL,
+    unitPrice REAL NOT NULL
+);
+
+getAllItemsInBag:
+SELECT * FROM BagItemDbModel;
+
+getItemById:
+SELECT * FROM BagItemDbModel WHERE id = ? LIMIT 1;
+
+insertUpdateItemInBag:
+INSERT OR REPLACE INTO BagItemDbModel(id, itemId, quantity, modifiers, unitPrice)
+VALUES (?, ?, ?, ?, ?);
+
+removeItemFromBag:
+DELETE FROM BagItemDbModel WHERE id = ?;
+
+clearBag:
+DELETE FROM BagItemDbModel;

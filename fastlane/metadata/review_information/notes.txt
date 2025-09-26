@@ -1,0 +1,6 @@
+To test the My Six Flags section we have provided you with working Season Pass credentials. Paste the following into the fields where it asks for your last name and pass ID number:
+
+Last Name: Marketingtest
+Pass ID Number: 35010000180030071355
+
+To review Apple Pay for mobile food ordering you can select Magic Mountain and choose "Order Food" >> and add an item to your cart.

@@ -1,0 +1,17 @@
+enabled_rules:
+  - relative_to_margin
+  - misplaced
+  - ambiguous
+  - enable_autolayout
+  - image_resources
+  - duplicate_constraint
+  - duplicate_id
+  - view_as_device
+disabled_rules:
+  - custom_class_name
+  - custom_module
+  - storyboard_viewcontroller_id
+included:
+  - Alterra
+view_as_device_rule:
+  device_id: retina6_1

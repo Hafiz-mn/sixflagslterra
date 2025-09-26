@@ -1,0 +1,8 @@
+sources:
+  include:
+    - ../../SixFlags/Code
+  exclude:
+    - ../../SixFlags/Code/Helpers/Generated
+templates:
+  - ../../Templates/Sourcery
+output: ../../SixFlags/Code/Helpers/Generated/Sourcery

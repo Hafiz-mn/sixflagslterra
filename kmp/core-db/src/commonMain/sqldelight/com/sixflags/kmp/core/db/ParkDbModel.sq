@@ -1,0 +1,55 @@
+import com.sixflags.kmp.core.db.dao.model.ParkHoursDbModel;
+import com.sixflags.kmp.core.db.dao.model.PromotionBannerDbModel;
+import kotlin.Boolean;
+import kotlin.collections.List;
+
+CREATE TABLE ParkDbModel (
+    id INTEGER PRIMARY KEY NOT NULL,
+    name TEXT NOT NULL,
+    abbreviation TEXT NOT NULL,
+    city TEXT NOT NULL,
+    state TEXT NOT NULL,
+    thumbnailUrl TEXT NOT NULL,
+    parkImageUrl TEXT NOT NULL,
+    latitude REAL NOT NULL,
+    longitude REAL NOT NULL,
+    isWaterPark INTEGER AS Boolean NOT NULL,
+    concept3dMapId TEXT,
+    mapImageUrl TEXT,
+    pdfMapUrl TEXT,
+    parkingUrl TEXT NOT NULL,
+    storeUrl TEXT NOT NULL,
+    flashPassUrl TEXT,
+    diningUrl TEXT NOT NULL,
+    accessibilityGuideUrl TEXT,
+    healthSafetyUrl TEXT,
+    guestSafetyUrl TEXT,
+    parkPoliciesUrl TEXT,
+    accessibilityFaqUrl TEXT,
+    hours TEXT AS List<ParkHoursDbModel>,
+    groupPassPurchaseUrl TEXT NOT NULL,
+    groupPassInquiryUrl TEXT NOT NULL,
+    bookFlashPassUrl TEXT,
+    chatUrl TEXT NOT NULL,
+    speedyDailyStoreUrl TEXT,
+    speedySeasonStoreUrl TEXT,
+    hasSpeedyLogoAccess INTEGER AS Boolean NOT NULL,
+    promotionBanner TEXT AS PromotionBannerDbModel,
+    parkMapPreviewImageUrl TEXT,
+    pictureStoreUrl TEXT,
+    pomVomUrl TEXT,
+    allParkPassportStoreUrl TEXT
+);
+
+getAllParks:
+SELECT * FROM ParkDbModel;
+
+getParkById:
+SELECT * FROM ParkDbModel WHERE id = ? LIMIT 1;
+
+insertReplacePark:
+INSERT OR REPLACE INTO ParkDbModel(id, name, abbreviation, city, state, thumbnailUrl, parkImageUrl, latitude, longitude, isWaterPark, concept3dMapId, mapImageUrl, pdfMapUrl, parkingUrl, storeUrl, flashPassUrl, diningUrl, accessibilityGuideUrl, healthSafetyUrl, guestSafetyUrl, parkPoliciesUrl, accessibilityFaqUrl, hours, groupPassPurchaseUrl, groupPassInquiryUrl, bookFlashPassUrl, chatUrl, speedyDailyStoreUrl, speedySeasonStoreUrl, hasSpeedyLogoAccess, promotionBanner, parkMapPreviewImageUrl, pictureStoreUrl, pomVomUrl, allParkPassportStoreUrl)
+VALUES (?, ?, ?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+removePark:
+DELETE FROM ParkDbModel WHERE id = ?;
